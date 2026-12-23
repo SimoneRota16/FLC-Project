@@ -140,8 +140,7 @@ Le istruzioni da riconoscere:
 | `select i1 c, T x, T y` | `c ? x : y`, **senza saltare** |
 | `call`, `ret` | chiamata di funzione e ritorno |
 
-Tenete a mente la differenza fra `br` e `select`: tornerà due volte, nel
-funzionamento di RASM e nella spiegazione dei suoi 14 errori.
+Ricordate la differenza fra `br` e `select`: tornerà due volte, con RASM.
 
 ## Blocchi e grafo di controllo del flusso {#cfg}
 
@@ -237,14 +236,6 @@ stampe di `sdc_sites.py` il secondo.
 Due guasti su questo codice, che faremo davvero nel capitolo [[lab]]: cambiare
 un bit di `eax` subito prima di `<+56>` fa salvare una somma sbagliata; far
 andare `jge` dalla parte sbagliata fa uscire dal ciclo prima del tempo.
-
-::: {.approfondire}
-**I puntatori opachi.** Nelle versioni recenti di LLVM il tipo `ptr` non dice
-a cosa punta. È un problema per ASPIS, che a volte deve confrontare i valori
-*puntati* e quindi deve sapere di che tipo sono. Per questo usa una libreria,
-TypeDeductionAnalysis (TDA), che ricostruisce il tipo guardando come il
-puntatore viene usato.
-:::
 
 ::: {.domande}
 1. In quale delle tre parti del compilatore lavora ASPIS, e che vantaggio c'è

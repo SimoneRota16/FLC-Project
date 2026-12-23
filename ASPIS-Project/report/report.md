@@ -505,8 +505,8 @@ out with extensive use of an LLM-based coding agent, Claude (Anthropic),
 through Claude Code. The agent was used for:
 
 - writing the applications and the fault-injection and analysis scripts;
-- running the experiments: building LLVM and ASPIS, the test harness, the
-  fault-injection campaign;
+- running the experiments: installing LLVM, building ASPIS, the test harness,
+  the fault-injection campaign;
 - debugging ASPIS: isolating the failures, writing the reproducer, finding
   the causes, writing the fix of RASM and the bug report of EDDI;
 - writing this report, its tables and figures.

@@ -45,6 +45,10 @@ istruzioni è esatto.
 
 (Circa 2000 guasti per riga. C'è stato un solo *hang*, con CFCSS.)
 
+**Come si legge una riga.** Con EDDI, su 100 bit-flip circa 83 non hanno avuto
+nessun effetto, 3 li ha fermati un controllo, 14 hanno mandato in crash il
+programma. Nessuno ha prodotto un risultato sbagliato in silenzio.
+
 **Perché quasi tutti i guasti non fanno niente?** Perché in un dato istante la
 maggior parte dei registri non contiene niente di utile. In questi programmi,
 compilati senza ottimizzazioni, `rbx` e i registri da `r8` a `r15` si usano

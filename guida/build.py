@@ -126,9 +126,17 @@ def main():
                         "--metadata", "lang=it", "-o", html], check=True, cwd=HERE)
     finally:
         os.remove(full)
-    # solo le tabelle lunghe si possono spezzare fra due pagine
     with open(html) as f:
         text = f.read()
+    # l'indice va dopo la prima pagina, che dice come usare la guida
+    toc = re.search(r'<nav id="TOC".*?</nav>\n', text, re.S).group(0)
+    text = text.replace(toc, "")
+    parte = re.search(r'<h1 class="[^"]*parte|<h1[^>]*class="[^"]*parte', text).start()
+    text = text[:parte] + toc + text[parte:]
+    # una frase che annuncia una figura, un listato o un elenco resta sulla stessa pagina
+    text = re.sub(r"<p>((?:(?!</p>).)*:)</p>(?=\s*<(?:pre|div class=\"sourceCode|table|figure|ul|ol))",
+                  r'<p class="segue">\1</p>', text, flags=re.S)
+    # solo le tabelle lunghe si possono spezzare fra due pagine
     text = re.sub(r"<table(.*?)</table>", lambda m: "<table%s%s</table>" % (
         ' class="lunga"' if m.group(1).count("<tr") > 11 else "", m.group(1)), text, flags=re.S)
     with open(html, "w") as f:

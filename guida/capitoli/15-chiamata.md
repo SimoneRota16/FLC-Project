@@ -15,8 +15,8 @@
 
 - **Le slide** sono qui: <https://claude.ai/artifact/R4PFNt1VCATSuovbDMCFzV>. Per
   ora sono private: le apre solo l'account claude.ai con cui sono state create.
-- **Condividete lo schermo, non il link.** Chi apre la presentazione vede anche
-  le note in italiano. Voi le leggete nella modalità presentatore.
+- **Condividete lo schermo, non il link**: chi apre la presentazione vede anche
+  le note in italiano.
 - **La lingua.** Slide e report sono in inglese; i supervisori vi hanno scritto
   in italiano, quindi chiedete all'inizio quale preferiscono.
 - **Chi parla.** Uno presenta le slide 1-6 (progetto, applicazioni, test, bug di
@@ -27,17 +27,17 @@
 
 | Slide | Il messaggio | I numeri |
 |---|---|---|
-| 1-2. Titolo, obiettivi | la proposta chiedeva di proteggere, verificare, integrare: abbiamo fatto tutte e tre le cose | 4 applicazioni, 28.000 guasti, 2 bug |
-| 3. ASPIS | mezzo minuto, solo per mostrare che sappiamo come funziona | |
-| 4. Le applicazioni | piccole ma realistiche, si controllano da sole | meno di un milione di istruzioni l'una |
-| 5. Compatibilità | all'inizio metà delle combinazioni andava in crash, ora passano tutte | da 100 a 220 su 220 |
+| 1-2. Obiettivi | i tre obiettivi: proteggere, verificare, integrare | 4 applicazioni, 28.000 guasti, 2 bug |
+| 3. ASPIS | mezzo minuto: mostriamo che sappiamo come funziona | |
+| 4. Applicazioni | piccole ma realistiche, si controllano da sole | meno di un milione di istruzioni l'una |
+| 5. Compatibilità | più di metà delle combinazioni andava in crash, ora nessuna | da 100 a 220 su 220 |
 | 6. Bug di EDDI | dopo una `printf`, EDDI scrive dentro una stringa costante | 120 combinazioni su 220 |
-| 7. L'iniezione | valgrind conta le istruzioni, gdb ferma il programma e provoca il guasto | |
+| 7. L'iniezione | valgrind conta le istruzioni, gdb provoca il guasto | |
 | 8. La campagna | sei configurazioni a confronto, a parità di tutto il resto | 4 × 6 × 2 × 500 = 24.000, più 4000 |
-| 9. Il costo | duplicare costa molto, le firme meno | EDDI 3,74x, CFCSS 1,65x, RASM 2,33x, EDDI+RASM 5,95x |
-| 10. Bit-flip nei registri | con EDDI non abbiamo visto nessuna SDC | da 2,11% a 0 su 2000 (meno dello 0,19%) |
+| 9. Il costo | duplicare costa molto, le firme meno | EDDI 3,74x, EDDI+RASM 5,95x |
+| 10. Bit-flip | con EDDI non abbiamo visto nessuna SDC nei registri | da 2,11% a 0 su 2000 |
 | 11. Salti invertiti | solo RASM vede i salti sbagliati del programma | da 79,3% a 0,70% |
-| 12-13. Bug di RASM | aggiungere EDDI peggiorava RASM; una riga corretta | da 9,70% a 0 su 2000; costo +13% |
+| 12-13. RASM | aggiungere EDDI peggiorava RASM; una riga corretta | da 9,70% a 0 su 2000; costo +13% |
 | 14. Integrazione | due patch e un bug report, **non ancora inviati** | le tre domande |
 | 15. Limiti | ditelo voi, prima che ve lo chiedano | |
 | 16. Uso dell'IA | dichiarato, come avevano chiesto | |

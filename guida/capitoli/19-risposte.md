@@ -21,7 +21,7 @@
    programma prosegue diritto, senza saltare.
 4. Si legge `eax` e si scrive in memoria, 8 byte sotto `rbp`: è la cella di `s`.
 
-**Capitolo [[guasti]]. I guasti e come misurarli**
+**Capitolo [[guasti]]. I guasti e i loro effetti**
 
 1. È un guasto (il bit è cambiato davvero) ma non diventa un errore, perché
    nessuno legge più quel valore. L'esperimento è `masked`.
@@ -57,7 +57,7 @@
 4. Perché a sbagliare è il programma: scrive da solo in memoria di sola lettura,
    tutte le volte.
 
-**Capitolo [[aspis]]. ASPIS**
+**Capitolo [[aspis]]. ASPIS in pratica**
 
 1. Perché le due copie fanno gli stessi conti: l'ottimizzatore se ne accorgerebbe e
    ne terrebbe una sola.
@@ -102,7 +102,7 @@
    del programma. A un `VerificationBB` arrivano così anche i bivi del programma, e lì
    un salto sbagliato veniva cancellato.
 
-**Capitolo [[iniezione]]. Come si inietta un guasto**
+**Capitolo [[iniezione]]. Provocare i guasti con gdb e valgrind**
 
 1. Cento volte.
 2. Per sapere dove sarebbe andato il salto senza dover interpretare i flag. Poi basta
@@ -112,7 +112,7 @@
 4. Perché i numeri in virgola mobile stanno nei registri `xmm`, che non tocchiamo.
    Colpiamo indirizzi, indici e contatori.
 
-**Capitolo [[campagna]]. La campagna**
+**Capitolo [[campagna]]. La campagna e la statistica**
 
 1. Con 5 esperimenti l'intervallo di confidenza sarebbe enorme: anche con zero SDC
    arriverebbe al 43%.

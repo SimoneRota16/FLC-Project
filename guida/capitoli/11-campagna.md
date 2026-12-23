@@ -64,9 +64,9 @@ Tre regole pratiche per leggere i risultati:
 1. **Zero osservato non è zero.** Con EDDI non abbiamo visto SDC, ma la vera
    percentuale potrebbe essere, per esempio, 0,1%. Con 2000 esperimenti non
    possiamo escluderlo.
-2. **Se due intervalli non si toccano**, la differenza è reale: baseline (da
-   1,56) ed EDDI (fino a 0,19) sono davvero diverse.
-3. **Se si sovrappongono molto**, non possiamo dire chi è meglio: EDDI con 0 SDC
+2. **Se due intervalli non si toccano**, la differenza è quasi certamente reale:
+   baseline (da 1,56 in su) ed EDDI (fino a 0,19) sono davvero diverse.
+3. **Se si sovrappongono**, di solito non si può dire chi è meglio: EDDI con 0 SDC
    su 2000 ed EDDI+RASM con 4 su 1999 sono, con questi dati, indistinguibili.
 
 ::: {.approfondire}

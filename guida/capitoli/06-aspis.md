@@ -160,7 +160,9 @@ ha un bug: è quello della sezione [[bug-eddi]].
 ::: {.approfondire}
 **I puntatori.** Le due copie di un puntatore possono essere diverse senza che
 ci sia un errore: se `p` punta a `x`, la copia di `p` punta a `x_dup`. Quindi
-EDDI non confronta gli indirizzi, ma i valori puntati.
+EDDI non confronta gli indirizzi, ma i valori puntati. Per farlo deve sapere di
+che tipo sono, e nelle versioni recenti di LLVM il tipo `ptr` non lo dice: ASPIS
+lo ricostruisce con una libreria, TypeDeductionAnalysis (TDA).
 
 **Prima di una store** EDDI confronta il valore da scrivere, non l'indirizzo.
 **Prima di un `ret`** non c'è un controllo, ma di solito non serve: dopo

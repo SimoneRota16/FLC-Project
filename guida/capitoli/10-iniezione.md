@@ -121,10 +121,9 @@ quest'ordine:
 | tutto il resto | `sdc` |
 
 Una SDC quindi è "output diverso, e nessun allarme di ASPIS". Vale anche se è il
-programma stesso a stampare `FAIL` (succede in quasi tre SDC su quattro): è il
-controllo che abbiamo scritto noi per accorgerci degli errori, non una
-protezione di ASPIS. Nelle altre il programma termina come se andasse tutto
-bene, ma con qualche numero sbagliato nell'output.
+programma stesso a stampare `FAIL` (succede in quasi tre SDC su quattro): quel
+controllo l'abbiamo scritto noi, non è una protezione di ASPIS. Nelle altre il
+programma termina come se andasse tutto bene, ma con un output sbagliato.
 
 Ogni esperimento diventa una riga di `results/fault_injection/raw.csv.gz`:
 
@@ -136,14 +135,12 @@ aes128,EDDI,reg,47,8939,7700,rax,4,detected_data,2,-,1239
 ```
 
 La prima si legge: in `aes128` con EDDI, alla 3096ª esecuzione dell'istruzione
-all'indirizzo `881f`, abbiamo invertito il bit 17 di `rax`; non è successo
-niente. La seconda ha colpito `rsp`, il puntatore allo stack: crash. La terza è
-stata fermata da EDDI.
+all'indirizzo `881f`, il bit 17 di `rax` è stato invertito, senza effetti. La
+seconda ha colpito `rsp`, il puntatore allo stack: crash. La terza l'ha fermata EDDI.
 
 ## Cosa non facciamo {#non-facciamo}
 
-Sono i limiti del metodo, scritti anche nel report. Conviene saperli: una
-domanda su questo è probabile.
+Sono i limiti del metodo, e una domanda su questo è probabile:
 
 - Colpiamo il programma solo mentre esegue **il proprio codice**, mai dentro la
   libreria C, che ASPIS non protegge.
@@ -154,12 +151,11 @@ domanda su questo è probabile.
 
 ::: {.approfondire}
 **Gli esperimenti "non iniettati".** In 11 casi su 28.000 il programma è finito
-prima di arrivare al passaggio scelto, e l'esperimento non conta. Succede perché
-valgrind, quando il programma chiama una funzione della libreria C, attribuisce
-all'istruzione `call` anche le poche istruzioni di collegamento (la *PLT*): per
-quelle `call` il conteggio è un po' più alto del vero. Per questo in alcune
-tabelle si legge 1995 o 1999 invece di 2000. Gli esperimenti rimasti restano
-distribuiti in modo uniforme.
+prima del passaggio scelto, e l'esperimento non conta: per questo in alcune
+tabelle si legge 1995 o 1999 invece di 2000. Succede perché valgrind, quando si
+chiama una funzione della libreria C, conta insieme alla `call` anche le poche
+istruzioni di collegamento (la *PLT*). Gli altri esperimenti restano distribuiti
+in modo uniforme.
 
 **Quanto dura un esperimento.** In media 0,4 secondi, quasi tutti di gdb: per
 ignorare i primi k-1 passaggi, gdb ferma comunque il programma ogni volta e lo fa

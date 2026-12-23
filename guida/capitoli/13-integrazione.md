@@ -17,6 +17,7 @@
 |---|---|
 | `patches/0001-fix-RASM-RACFED-...` | la correzione del bug di RASM: una riga in `RASM.cpp` e una in `RACFED.cpp`, più un commento che spiega perché |
 | `patches/0002-test-add-the-applications-...` | le quattro applicazioni, copiate fra i test di ASPIS, e le loro quattro voci in `tests.toml` |
+| `flc_tests.toml` | le stesse quattro voci in un file a parte, per lanciare solo i nostri test |
 | `bug_report.md` | il bug di EDDI: riproduttore, causa, come evitarlo, una possibile correzione |
 | `reproducers/string_literal.c` | il riproduttore |
 

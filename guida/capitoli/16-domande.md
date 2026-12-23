@@ -37,8 +37,9 @@ ognuna viene provata con 55 combinazioni. Aggiungerne altre è facile.
 **5. ★ Come avete usato l'intelligenza artificiale?**
 Per tutto il progetto, come avevate permesso, e l'abbiamo dichiarato nella sezione
 8 del report: Claude ha scritto programmi, script e report, eseguito gli
-esperimenti e cercato i bug. Noi abbiamo scelto obiettivi e dimensioni del lavoro,
-l'abbiamo ridotto quando era troppo, e poi l'abbiamo studiato e controllato.
+esperimenti e cercato i bug. Noi abbiamo deciso obiettivi e dimensioni del lavoro,
+l'abbiamo fatto ridurre quando era troppo, e poi l'abbiamo studiato e controllato.
+(L'ultima frase deve essere vera quando la dite: è a questo che serve la guida.)
 
 ## I compilatori
 
