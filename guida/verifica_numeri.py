@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ricalcola dai file dei risultati tutti i numeri citati nel report, nella
-guida e nelle slide, in modo indipendente da analyze.py (vedi l'appendice
-"Verifica dei fatti" della guida).
+guida e nelle slide, senza usare analyze.py (vedi l'appendice "La verifica dei
+fatti" della guida).
 
 Uso:
     python3 guida/verifica_numeri.py ASPIS-Project [cartella della campagna]
@@ -85,16 +85,35 @@ def main():
 
     print("== costo (media geometrica dei rapporti con la baseline; tra parentesi le applicazioni)")
     by = {(r["application"], r["config"]): r for r in me}
+    gmean = lambda v: math.exp(sum(map(math.log, v)) / len(v))
+    cost = {}
     for conf in CONFIGS:
         size = [int(by[(a, conf)]["text_bytes"]) / int(by[(a, "baseline")]["text_bytes"]) for a in APPS]
         dyn = [int(by[(a, conf)]["executed_instructions"]) / int(by[(a, "baseline")]["executed_instructions"])
                for a in APPS]
-        gm = lambda v: math.exp(sum(map(math.log, v)) / len(v))
+        cost[conf] = gmean(dyn)
         checks = sum(int(by[(a, conf)]["comparisons"]) for a in APPS)
-        print("   %-11s codice %.2fx  istruzioni %.2fx (%s)  controlli %d" % (
-            conf, gm(size), gm(dyn), " ".join("%.2f" % x for x in dyn), checks))
+        print("   %-11s codice %.2fx  istruzioni %.2fx (%s)  confronti %d" % (
+            conf, gmean(size), cost[conf], " ".join("%.2f" % x for x in dyn), checks))
     print("   istruzioni eseguite dalla baseline: " +
           ", ".join("%s %s" % (a, by[(a, "baseline")]["executed_instructions"]) for a in APPS))
+
+    before = {r["application"]: r for r in rows(os.path.join(res, "fault_injection/before_fix/metrics.csv"))}
+    old = gmean([int(before[a]["executed_instructions"]) / int(by[(a, "baseline")]["executed_instructions"])
+                 for a in APPS])
+    print("   EDDI+RASM prima della correzione: istruzioni %.2fx; la correzione costa il %.0f%% in piu'" % (
+        old, 100 * (cost["EDDI+RASM"] / old - 1)))
+
+    print("== rischio per esecuzione: %SDC nei registri x istruzioni eseguite (baseline = 1)")
+    for conf in CONFIGS:
+        c = A[(conf, "reg")]
+        k = c["sdc"] / c["n"] if c["sdc"] else wilson(0, c["n"])[1]
+        print("   %-11s %s%.2f" % (conf, "" if c["sdc"] else "meno di ", 100 * k * cost[conf]))
+    print("== SDC sui soli salti del programma (la quota dei salti dei controlli viene da check_jumps.py)")
+    for conf, quota in (("EDDI", 0.763), ("CFCSS", 0.624)):
+        c = A[(conf, "branch")]
+        print("   %-11s %.2f%% / %.3f = %.0f%%" % (conf, 100 * c["sdc"] / c["n"], 1 - quota,
+                                                   100 * c["sdc"] / c["n"] / (1 - quota)))
 
     print("== SDC per applicazione (%, 500 guasti per cella)")
     cell = {(r["application"], r["config"], r["model"]): r for r in oc}
@@ -109,6 +128,19 @@ def main():
     tot = sum(crashes.values())
     print("== crash della baseline con i bit-flip nei registri: %d; " % tot +
           ", ".join("%s %d (%s%%)" % (k, v, pct(v, tot, 0)) for k, v in crashes.most_common(4)))
+    un = {"rbx"} | {"r%d" % i for i in range(8, 16)}
+    reg = [r for r in raw if r["config"] == "baseline" and r["model"] == "reg" and r["outcome"] != "not_injected"]
+    print("== bit-flip della baseline caduti in rbx e r8-r15: %s%%, esiti %s" % (
+        pct(sum(r["target"] in un for r in reg), len(reg), 0),
+        dict(collections.Counter(r["outcome"] for r in reg if r["target"] in un))))
+    print("== SDC nei registri con EDDI piu' una tecnica a firme: " + ", ".join(
+        "%s %s %s" % (r["config"], r["application"], r["target"]) for r in raw
+        if r["model"] == "reg" and r["outcome"] == "sdc" and r["config"].startswith("EDDI+")))
+    sdc = [r for r in raw if r["outcome"] == "sdc"]
+    print("== SDC in cui il programma stampa FAIL (codice d'uscita 1): %d su %d (%s%%)" % (
+        sum(r["exit"] == "1" for r in sdc), len(sdc), pct(sum(r["exit"] == "1" for r in sdc), len(sdc), 0)))
+    print("== segnali dei crash: %s" % dict(collections.Counter(
+        r["signal"] for r in raw if r["outcome"] == "crash")))
     times = sorted(int(r["time_ms"]) for r in raw)
     print("== durata di un esperimento (con gdb): media %.0f ms, mediana %d ms" % (
         sum(times) / len(times), times[len(times) // 2]))

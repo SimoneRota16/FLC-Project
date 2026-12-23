@@ -1,38 +1,42 @@
-From 7b3f131f9220216320351771507cd78a616f28b6 Mon Sep 17 00:00:00 2001
+From 9028d5823dfac8203c6c20db696b5d3612ccfff9 Mon Sep 17 00:00:00 2001
 From: Simone Rota <simone.rota16@gmail.com>
 Date: Fri, 30 Oct 2026 01:29:01 +0000
 Subject: [PATCH 1/2] fix(RASM, RACFED): check the signature in the
  verification blocks of EDDI
 
 RASM and RACFED reset the runtime signature, without checking it, in every
-block whose name contains "verification". The condition was meant for the
-blocks created by the pass itself, but it also matches the VerificationBB
-blocks created by EDDI, which are the successors of most blocks of a
-program hardened with EDDI: a wrong branch or jump into one of them
-re-synchronised the signature and was not detected.
+block whose name contains "verification". The exemption was introduced for
+the VerificationBB blocks of EDDI (e247fed). However, aspis.sh runs
+simplifycfg between EDDI and the control-flow pass, and this merges those
+blocks with the blocks of the program: in a program hardened with EDDI the
+targets of the program's own branches are often called VerificationBB too.
+A wrong branch into one of them re-synchronised the signature and was not
+detected.
 
 Found by fault injection: with inverted conditional jumps RASM alone left
-0.9% of silent data corruptions, but EDDI combined with RASM left 10.2%, all
-at jumps into blocks of EDDI where RASM reset the signature without checking
-it. Now only landing pads and the blocks created by RASM (RACFED) are
-exempted.
+0.7% of silent data corruptions, but EDDI combined with RASM left 9.7%, all
+at jumps into blocks where RASM reset the signature without checking it. Now
+only landing pads and the blocks created by RASM (RACFED) are exempted, and
+EDDI combined with RASM left none in 2000 inverted jumps. The additional
+checks cost 13% more executed instructions.
 ---
- passes/RACFED.cpp | 6 +++++-
+ passes/RACFED.cpp | 7 ++++++-
  passes/RASM.cpp   | 7 ++++++-
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/passes/RACFED.cpp b/passes/RACFED.cpp
-index 967659c..afc1901 100644
+index 967659c..fa0fc25 100644
 --- a/passes/RACFED.cpp
 +++ b/passes/RACFED.cpp
-@@ -221,8 +221,12 @@ void RACFED::checkJumpSignature(BasicBlock &BB,
+@@ -221,8 +221,13 @@ void RACFED::checkJumpSignature(BasicBlock &BB,
    // In this case BB is not the first Basic Block of the function, 
    // so it has to update RuntimeSig and check it
    auto FirstNonPHI = BB.getFirstNonPHIIt();
 +  // The signature is reset, without checking it, only at the landing pads
 +  // (entered while unwinding) and in the blocks created by RACFED itself. The
-+  // verification blocks created by EDDI are checked as any other block:
-+  // otherwise a wrong branch or jump into one of them is not detected.
++  // VerificationBB blocks of EDDI are checked as any other block: simplifycfg,
++  // which runs between EDDI and RACFED, merges them with the blocks of the
++  // program, so they are also the targets of its branches.
    if ( (FirstNonPHI != BB.end() && isa<LandingPadInst>(FirstNonPHI)) ||
 -     BB.getName().contains_insensitive("verification") ) {
 +     BB.getName().starts_with("RACFED_") ) {
@@ -40,7 +44,7 @@ index 967659c..afc1901 100644
      if ( BB.getFirstInsertionPt() == BB.end() ) return; // Skip empty/invalid blocks
  
 diff --git a/passes/RASM.cpp b/passes/RASM.cpp
-index 16db791..ec6328e 100644
+index 16db791..4f51f24 100644
 --- a/passes/RASM.cpp
 +++ b/passes/RASM.cpp
 @@ -146,7 +146,12 @@ void RASM::createCFGVerificationBB (  BasicBlock &BB,
@@ -50,9 +54,9 @@ index 16db791..ec6328e 100644
 -        if (isa<LandingPadInst>(BB.getFirstNonPHI()) || BB.getName().contains_insensitive("verification")) {
 +        // The signature is reset, without checking it, only at the landing pads
 +        // (entered while unwinding) and in the blocks created by RASM itself.
-+        // The verification blocks created by EDDI are checked as any other
-+        // block: otherwise a wrong branch or jump into one of them, which are
-+        // the successors of most blocks when EDDI is applied, is not detected.
++        // The VerificationBB blocks of EDDI are checked as any other block:
++        // simplifycfg, which runs between EDDI and RASM, merges them with the
++        // blocks of the program, so they are also the targets of its branches.
 +        if (isa<LandingPadInst>(BB.getFirstNonPHI()) || BB.getName().starts_with("RASM_")) {
            IRBuilder<> BChecker(&*BB.getFirstInsertionPt());
            BChecker.CreateStore(llvm::ConstantInt::get(IntType, randomNumberBB),&RuntimeSig, true);

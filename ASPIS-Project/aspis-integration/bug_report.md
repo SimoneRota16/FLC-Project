@@ -40,6 +40,11 @@ Independently of this case, the copy is always 8 bytes (the size of a
 pointer), whatever the pointed type: it overflows objects smaller than 8 bytes
 and synchronises only the first 8 bytes of larger ones.
 
+The function is unchanged on the `master` branch (still `b66a090` on 23
+December 2026). The branch `fix-eddi` rewrites it (the size of the copy comes
+from the deduced type of the argument); we have not run the reproducer there,
+so check it first.
+
 ## How we found it
 
 The four applications of our project crashed with EDDI, sEDDI and FDSC on

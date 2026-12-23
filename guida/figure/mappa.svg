@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 318" width="660" height="318"><defs><marker id="p52514e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#52514e"/></marker><marker id="p256abf" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#256abf"/></marker><marker id="p0a7d1c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#0a7d1c"/></marker><marker id="pb3261e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#b3261e"/></marker><marker id="p898781" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#898781"/></marker><marker id="p1d1d1b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#1d1d1b"/></marker></defs><rect x="10.0" y="14.0" width="150.0" height="62.0" rx="5" fill="#ffffff" stroke="#898781" stroke-width="1.2"/>
+<text x="85.0" y="41.1" font-size="11.0" font-weight="650" text-anchor="middle" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">4 applicazioni in C</text>
+<text x="85.0" y="56.8" font-size="11.0" font-weight="400" text-anchor="middle" fill="#52514e" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">AES, FFT, Huffman, PID</text>
+<rect x="255.0" y="14.0" width="150.0" height="62.0" rx="5" fill="#e9f1fb" stroke="#256abf" stroke-width="1.2"/>
+<text x="330.0" y="41.1" font-size="11.0" font-weight="650" text-anchor="middle" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">ASPIS</text>
+<text x="330.0" y="56.8" font-size="11.0" font-weight="400" text-anchor="middle" fill="#52514e" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">aggiunge le protezioni</text>
+<rect x="500.0" y="14.0" width="150.0" height="62.0" rx="5" fill="#ffffff" stroke="#898781" stroke-width="1.2"/>
+<text x="575.0" y="41.1" font-size="11.0" font-weight="650" text-anchor="middle" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">programmi protetti</text>
+<text x="575.0" y="56.8" font-size="11.0" font-weight="400" text-anchor="middle" fill="#52514e" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">55 combinazioni</text>
+<path d="M160.0 45.0 L253.0 45.0" fill="none" stroke="#52514e" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#p52514e)"/>
+<path d="M405.0 45.0 L498.0 45.0" fill="none" stroke="#52514e" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#p52514e)"/>
+<rect x="60.0" y="124.0" width="250.0" height="62.0" rx="5" fill="#ffffff" stroke="#898781" stroke-width="1.2"/>
+<text x="185.0" y="143.3" font-size="11.0" font-weight="650" text-anchor="middle" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">Test di compatibilità</text>
+<text x="185.0" y="159.0" font-size="11.0" font-weight="400" text-anchor="middle" fill="#52514e" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">il programma protetto fa ancora</text>
+<text x="185.0" y="174.6" font-size="11.0" font-weight="400" text-anchor="middle" fill="#52514e" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">la stessa cosa?</text>
+<rect x="350.0" y="124.0" width="250.0" height="62.0" rx="5" fill="#ffffff" stroke="#898781" stroke-width="1.2"/>
+<text x="475.0" y="143.3" font-size="11.0" font-weight="650" text-anchor="middle" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">Fault injection</text>
+<text x="475.0" y="159.0" font-size="11.0" font-weight="400" text-anchor="middle" fill="#52514e" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">con un guasto, il programma</text>
+<text x="475.0" y="174.6" font-size="11.0" font-weight="400" text-anchor="middle" fill="#52514e" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">protetto se ne accorge?</text>
+<path d="M575.0 76.0 L575.0 100.0 L185.0 100.0 L185.0 122.0" fill="none" stroke="#52514e" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#p52514e)"/>
+<path d="M475.0 100.0 L475.0 122.0" fill="none" stroke="#52514e" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#p52514e)"/>
+<rect x="60.0" y="212.0" width="250.0" height="44.0" rx="5" fill="#fcebea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="185.0" y="230.2" font-size="11.0" font-weight="650" text-anchor="middle" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">bug in EDDI</text>
+<text x="185.0" y="245.8" font-size="11.0" font-weight="400" text-anchor="middle" fill="#52514e" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">i programmi andavano in crash</text>
+<rect x="350.0" y="212.0" width="250.0" height="44.0" rx="5" fill="#fcebea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="475.0" y="230.2" font-size="11.0" font-weight="650" text-anchor="middle" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">bug in RASM</text>
+<text x="475.0" y="245.8" font-size="11.0" font-weight="400" text-anchor="middle" fill="#52514e" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">un controllo che mancava</text>
+<path d="M185.0 186.0 L185.0 210.0" fill="none" stroke="#52514e" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#p52514e)"/>
+<path d="M475.0 186.0 L475.0 210.0" fill="none" stroke="#52514e" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#p52514e)"/>
+<rect x="60.0" y="276.0" width="250.0" height="32.0" rx="5" fill="#e8f5ea" stroke="#0a7d1c" stroke-width="1.2"/>
+<text x="185.0" y="296.0" font-size="11.0" font-weight="400" text-anchor="middle" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">bug report, e il bug è evitato nelle app</text>
+<rect x="350.0" y="276.0" width="250.0" height="32.0" rx="5" fill="#e8f5ea" stroke="#0a7d1c" stroke-width="1.2"/>
+<text x="475.0" y="296.0" font-size="11.0" font-weight="400" text-anchor="middle" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">corretto con una riga (patch per ASPIS)</text>
+<path d="M185.0 256.0 L185.0 274.0" fill="none" stroke="#52514e" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#p52514e)"/>
+<path d="M475.0 256.0 L475.0 274.0" fill="none" stroke="#52514e" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#p52514e)"/></svg>

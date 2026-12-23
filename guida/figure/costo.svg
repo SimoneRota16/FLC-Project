@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 206" width="660" height="206"><defs><marker id="p52514e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#52514e"/></marker><marker id="p256abf" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#256abf"/></marker><marker id="p0a7d1c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#0a7d1c"/></marker><marker id="pb3261e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#b3261e"/></marker><marker id="p898781" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#898781"/></marker><marker id="p1d1d1b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#1d1d1b"/></marker></defs><text x="100.0" y="16.0" font-size="11.0" font-weight="650" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">Istruzioni eseguite (baseline = 1)</text>
+<path d="M100.0 32.0 h30.2 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-30.2 z" fill="#a9a89f"/>
+<text x="140.2" y="43.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">1,00x</text>
+<text x="92.0" y="43.5" font-size="10.5" font-weight="400" text-anchor="end" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">baseline</text>
+<path d="M100.0 59.0 h123.8 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-123.8 z" fill="#257de0"/>
+<text x="233.8" y="70.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">3,74x</text>
+<text x="92.0" y="70.5" font-size="10.5" font-weight="400" text-anchor="end" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">EDDI</text>
+<path d="M100.0 86.0 h52.3 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-52.3 z" fill="#257de0"/>
+<text x="162.3" y="97.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">1,65x</text>
+<text x="92.0" y="97.5" font-size="10.5" font-weight="400" text-anchor="end" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">CFCSS</text>
+<path d="M100.0 113.0 h75.6 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-75.6 z" fill="#257de0"/>
+<text x="185.6" y="124.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">2,33x</text>
+<text x="92.0" y="124.5" font-size="10.5" font-weight="400" text-anchor="end" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">RASM</text>
+<path d="M100.0 140.0 h182.7 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-182.7 z" fill="#257de0"/>
+<text x="292.7" y="151.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">5,46x</text>
+<text x="92.0" y="151.5" font-size="10.5" font-weight="400" text-anchor="end" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">EDDI+CFCSS</text>
+<path d="M100.0 167.0 h199.2 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-199.2 z" fill="#257de0"/>
+<text x="309.2" y="178.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">5,95x</text>
+<text x="92.0" y="178.5" font-size="10.5" font-weight="400" text-anchor="end" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">EDDI+RASM</text>
+<line x1="100.0" y1="26.0" x2="100.0" y2="190.0" stroke="#898781" stroke-width="1.0"/>
+<text x="400.0" y="16.0" font-size="11.0" font-weight="650" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">Dimensione del codice (baseline = 1)</text>
+<path d="M400.0 32.0 h9.7 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-9.7 z" fill="#a9a89f"/>
+<text x="419.7" y="43.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">1,00x</text>
+<path d="M400.0 59.0 h122.7 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-122.7 z" fill="#257de0"/>
+<text x="532.7" y="70.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">9,27x</text>
+<path d="M400.0 86.0 h17.7 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-17.7 z" fill="#257de0"/>
+<text x="427.7" y="97.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">1,58x</text>
+<path d="M400.0 113.0 h23.2 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-23.2 z" fill="#257de0"/>
+<text x="433.2" y="124.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">1,99x</text>
+<path d="M400.0 140.0 h186.0 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-186.0 z" fill="#257de0"/>
+<text x="596.0" y="151.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">13,90x</text>
+<path d="M400.0 167.0 h198.3 a4.0 4.0 0 0 1 4.0 4.0 v7.0 a4.0 4.0 0 0 1 -4.0 4.0 h-198.3 z" fill="#257de0"/>
+<text x="608.3" y="178.5" font-size="10.5" font-weight="400" text-anchor="start" fill="#1d1d1b" font-family="Inter, 'DejaVu Sans', sans-serif" style="font-feature-settings:'calt' 0">14,80x</text>
+<line x1="400.0" y1="26.0" x2="400.0" y2="190.0" stroke="#898781" stroke-width="1.0"/></svg>

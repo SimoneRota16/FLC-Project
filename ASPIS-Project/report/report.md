@@ -216,7 +216,9 @@ with the same output; a comment at the top of each file explains why. With
 this change all the 220 builds pass on the main branch (table above). We
 did not change EDDI: the bug is described, with the reproducer, the analysis
 and a possible fix, in `aspis-integration/bug_report.md`, ready to be
-reported to the maintainers.
+reported to the maintainers. The public branch `fix-eddi` of ASPIS is
+rewriting this function (last commit of 24 November 2026); we have not tried
+the reproducer on it yet.
 
 ## 3.3 No regressions
 
@@ -344,17 +346,19 @@ With EDDI we observed no SDC in 2000 faults: with 95% confidence its SDC rate
 is below 0.19%, while that of the unprotected programs is above 1.56%. Its
 checks detect only 2.9% of the faults, but these are the dangerous ones: a
 wrong value is caught before it reaches a store, a call or a branch. The
-control-flow techniques alone leave 0.75% (CFCSS) and 0.80% (RASM), since a
-signature only sees the bit-flips that change the path of the program.
-Combined with EDDI they leave one and four SDCs in 2000 faults (0.05% and
-0.20%): with so few cases these rates cannot be told apart from that of EDDI
-alone, as the intervals overlap.
+control-flow techniques alone leave 0.75% (CFCSS) and 0.80% (RASM): a
+signature does not see a wrong value, only the faults that change the path of
+the program or that hit the signature itself (more than half of their
+detections are faults in the frame pointer `rbp`, through which the signature
+is read from the stack). Combined with EDDI they leave one and four SDCs in
+2000 faults (0.05% and 0.20%): with so few cases these rates cannot be told
+apart from that of EDDI alone, as the intervals overlap.
 
 These few cases show that EDDI is not perfect, even if it left no SDC in this
 campaign (in a previous one, with a different injector and 4000 faults per
 configuration, it left 8, or 0.20%). The five faults hit `rbp` (three) and
 `r8` (two). The two copies of a local variable are both addressed through
-the frame pointer `rbp`, so a fault in it affects them together. More in
+`rbp`, so a fault in it affects them together. More in
 general, a value can be corrupted between its check and its use, for example
 in a register that carries an argument of a call (`r8` is the fifth), and
 before a store the address is not compared.
@@ -380,7 +384,8 @@ compares the two copies of the condition before the jump, but then executes
 a single jump, so both copies of the data follow the wrong path; CFCSS only
 checks that the program follows an edge of the control-flow graph, and the
 wrong successor of a branch is an edge too. They leave 18.75% and 29.05% of
-SDCs.
+SDCs; divided by the share of the program's own jumps (23.7% and 37.6%) these
+rates are 79% and 77%, the same as without protection.
 
 RASM detects 99.3% of the inverted branches: before leaving a block it
 updates the signature using the same condition as the jump, so a jump in the
@@ -403,26 +408,30 @@ the successors of the jumps, we found that all the 194 SDCs happened at
 conditional jumps towards blocks that start by writing a constant into the
 signature of RASM, instead of checking it.
 
-The cause is in `RASM.cpp`: a block whose name contains "verification" is
-treated as a block created by RASM itself, and its signature is reset to the
-expected value without a check. The test was meant for the blocks of RASM
-(`RASM_Verification_BB`), but it also matches the `VerificationBB` blocks
-created by EDDI, which are the successors of most blocks of a program
-hardened with EDDI. A jump into the wrong one of them re-synchronised the
-signature and went undetected:
+The cause is in `RASM.cpp`: in every block whose name contains "verification"
+the signature is reset to the expected value, without a check. The exemption
+was added for the `VerificationBB` blocks of EDDI (commit `e247fed`, April
+2025). It would matter little if each of them were entered from a block of the
+program, which RASM checks. But `aspis.sh` runs `simplifycfg` between EDDI and
+RASM, and this merges the blocks of EDDI with those of the program: after it,
+the targets of the program's own branches are often called `VerificationBB`
+too. A jump into the wrong one of them re-synchronised the signature and went
+undetected:
 
 ```llvm
   br i1 %8, label %VerificationBB2, label %VerificationBB3
-VerificationBB2:                        ; created by EDDI
+VerificationBB2:                        ; EDDI's check merged with the program
   store volatile i32 24, ptr %2         ; RASM resets the signature, no check
 ```
 
-**Fix** (patch 0001). A one-line change: only the blocks whose name starts
-with `RASM_` (and the landing pads of C++ exceptions) are exempted, so the
-`VerificationBB` blocks get the entry check like any other block. RACFED had
-the same code and is fixed in the same way. With the fix EDDI+RASM leaves no
-SDC among the 2000 inverted branches, and its signature checks detect 67.1%
-of them instead of 36.4%; the rest is detected by the checks of EDDI.
+**Fix** (patch 0001). A one-line change: the `VerificationBB` blocks get the
+entry check like any other block, and only the landing pads of C++ exceptions
+and the blocks whose name starts with `RASM_` are exempted. RACFED had the
+same code and is fixed in the same way. With the fix EDDI+RASM leaves no SDC
+among the 2000 inverted branches, and its signature checks detect 67.1% of
+them instead of 36.4%; the rest is detected by the checks of EDDI. The
+additional checks have a cost: EDDI+RASM executes 5.95 times the instructions
+of the baseline instead of 5.25 times (+13%).
 
 {{table:before_after}}
 
@@ -475,6 +484,11 @@ ASPIS are checked on them too. Nothing has been submitted yet.
 - We compare the cost with the executed instructions, not with the run
   time: the applications run for a few milliseconds, too little for precise
   time measurements.
+- The rates are per injected fault, but a hardened program runs longer and
+  receives more faults [6]. Multiplied by the executed instructions, the SDC
+  rate of register bit-flips goes from 2.11% (baseline) to 1.24% with CFCSS,
+  1.87% with RASM, 0.27% with EDDI+CFCSS, 1.19% with EDDI+RASM and less than
+  0.72% with EDDI: alone, RASM gains almost nothing against these faults.
 - The control-flow techniques work on the IR, so they cannot see the jumps
   created by the back-end, such as the one of the floating-point `select` in
   `pid_control` (Section 5.3); only data duplication catches them.
@@ -503,13 +517,10 @@ report.
 
 # Appendix A. Reproducing the results
 
-| Path | Content |
-|---|---|
-| `benchmarks/` | the four applications |
-| `aspis-integration/` | the patches for ASPIS, the test entries, the bug report and its reproducer |
-| `fault_injection/` | one experiment, run inside gdb (`gdb_inject.py`); the campaign (`campaign.py`, `campaign.toml`); tables and figures (`analyze.py`); where the SDCs happened, and how many executed jumps belong to checks (`sdc_sites.py`, `check_jumps.py`) |
-| `results/` | logs of the harness, results of the campaign |
-| `report/` | this report (`report.md`, built by `build.py`) |
+The repository contains the applications (`benchmarks/`), the patches, the
+test entries and the bug report (`aspis-integration/`), the scripts of the
+campaign and of the analysis (`fault_injection/`), the logs and the data
+(`results/`) and this report (`report/`).
 
 ```bash
 # 1. LLVM 21.1.8 and ASPIS with the patches
@@ -555,3 +566,7 @@ harness on the main branch, our entries are added with `pytest test.py
    Signature Monitoring for Control Flow Error Detection*. IEEE Transactions
    on Reliability 66(4), 2017. doi:10.1109/TR.2017.2754548.
 5. ASPIS repository, https://github.com/HEAPLab/ASPIS (commit `b66a090`).
+6. H. Schirmeier, C. Borchert, O. Spinczyk. *Avoiding Pitfalls in
+   Fault-Injection Based Comparison of Program Susceptibility to Soft
+   Errors*. IEEE/IFIP International Conference on Dependable Systems and
+   Networks (DSN), pp. 319-330, 2015.
