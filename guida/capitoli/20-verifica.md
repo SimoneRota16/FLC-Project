@@ -36,6 +36,7 @@ giro una vecchia copia del report o della guida, buttatela.
 | una firma vede solo i guasti che cambiano il percorso | vede anche quelli che colpiscono la firma stessa |
 | le firme di RASM sono casuali | negli articoli sì; in ASPIS sono numeri progressivi |
 | l'89% dei crash viene da `rsp` e `rbp` | l'88% (253 su 286) |
+| l'IA ha compilato LLVM e ASPIS | LLVM è stato scaricato già compilato; compilato solo ASPIS |
 
 ## Che cosa resta aperto
 

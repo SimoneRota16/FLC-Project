@@ -41,14 +41,21 @@ const { chromium } = require('playwright');
 })();
 """
 
-WEB_TEMPLATE = """<title>$pagetitle$</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+WEB_TEMPLATE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$</title>
+<meta name="claude:search" content="Project report on hardening C applications against soft errors with ASPIS, a set of LLVM passes (EDDI, CFCSS, RASM). It presents four small applications, two bugs found in ASPIS and a fault-injection campaign run with gdb, as a long page of text with a table of contents, tables, charts and code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 $css$
 </style>
+</head>
+<body>
 <div class="page">
 <header class="masthead">
 <p class="kicker">Formal Languages and Compilers &middot; Politecnico di Milano &middot; A.Y. 2026/27</p>
@@ -65,6 +72,8 @@ $table-of-contents$
 $body$
 </main>
 </div>
+</body>
+</html>
 """
 
 WEB_CSS = """
@@ -88,7 +97,7 @@ WEB_CSS = """
   --accent: #6da7ec; --code-bg: #24241f; --row: #20201d; --fig-bg: #f4f3ef;
   color-scheme: dark;
 }
-body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 17px; line-height: 1.6; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 17px; line-height: 1.6; }
 .page {
   max-width: 46rem; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -139,8 +148,7 @@ figcaption { font-family: var(--sans); font-size: 0.78rem; color: var(--fg-2); m
 
 
 def web_page(md_path, out_path):
-    """Self-contained page for the Artifact viewer: no head/body tags (the
-    viewer adds them), fonts from Google Fonts, figures as data URIs."""
+    """Self-contained page to publish: fonts from Google Fonts, figures as data URIs."""
     tpl = os.path.join(HERE, ".web.tpl")
     with open(tpl, "w") as f:
         f.write(WEB_TEMPLATE.replace("$css$", WEB_CSS))
