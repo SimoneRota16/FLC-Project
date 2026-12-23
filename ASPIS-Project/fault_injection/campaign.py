@@ -3,7 +3,7 @@
 
 For every application and every hardening configuration of the campaign file:
   1. compiles the application with aspis.sh                (<work>/build/<app>/<config>/)
-  2. records the size of .text and the number of checks inserted by EDDI
+  2. records the size of .text and the number of comparisons inserted by EDDI
   3. golden run: the reference output and, with valgrind (callgrind), how many
      times every instruction of the program is executed
   4. runs the experiments: each one picks at random one execution of one

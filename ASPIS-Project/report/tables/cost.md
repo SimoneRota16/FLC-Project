@@ -1,4 +1,4 @@
-| configuration | code size | executed instructions | consistency checks |
+| configuration | code size | executed instructions | comparisons (EDDI) |
 |---|---:|---:|---:|
 | baseline | 1.00x | 1.00x | 0 |
 | EDDI | 9.27x | 3.74x | 1283 |

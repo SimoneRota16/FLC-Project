@@ -125,7 +125,7 @@ def table_cost(cost, metrics, out):
     checks = Counter()
     for r in metrics:
         checks[r["config"]] += int(r["comparisons"])
-    lines = ["| configuration | code size | executed instructions | consistency checks |",
+    lines = ["| configuration | code size | executed instructions | comparisons (EDDI) |",
              "|---|---:|---:|---:|"]
     for conf in CONFIGS:
         size = gmean([v[0] for v in cost[conf].values()])

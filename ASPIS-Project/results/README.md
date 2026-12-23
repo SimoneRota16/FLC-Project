@@ -25,8 +25,9 @@ Section 3 of the report.
 Written by `../fault_injection/campaign.py`:
 
 - `metrics.csv`: one row per application and configuration: size of
-  `.text`, consistency checks inserted by EDDI, instructions executed in the
-  program's own code in the golden run (counted by valgrind);
+  `.text`, comparisons inserted by EDDI in its checks (the "Comparison
+  Counter" printed by `aspis.sh`), instructions executed in the program's own
+  code in the golden run (counted by valgrind);
 - `outcomes.csv`: one row per application, configuration and fault model:
   number of experiments per outcome, SDC rate with its 95% Wilson interval;
 - `raw.csv.gz`: one row per experiment: `application`, `config`, `model`,

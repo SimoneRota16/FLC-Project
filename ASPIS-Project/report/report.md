@@ -27,14 +27,14 @@ the ASPIS main branch for regression testing.
   the executed instructions with valgrind, and ran **28,000 experiments**
   that flip a bit in a register or invert a conditional jump, on six
   hardening configurations.
-- EDDI removes the silent data corruptions (SDCs) caused by register
-  bit-flips: none in 2000 faults, against 2.11% in the unprotected programs,
-  at 3.7 times the executed instructions. RASM detects 99.3% of the inverted
-  branches, CFCSS only 62.5%. The campaign also revealed a **bug in RASM**:
+- With EDDI none of 2000 register bit-flips caused a silent data corruption
+  (SDC), against 2.11% in the unprotected programs, at 3.7 times the executed
+  instructions. RASM detects 99.3% of the inverted branches, CFCSS only
+  62.5%. The campaign also revealed a **bug in RASM**:
   it did not check the blocks created by EDDI, so EDDI combined with RASM
   missed more inverted branches than RASM alone (9.70% of SDCs instead of
-  0.70%). We fixed it with a one-line change; with the fix the combination
-  leaves no SDC in 2000 inverted branches.
+  0.70%). We fixed it with a one-line change; with the fix we observed no SDC
+  in 2000 inverted branches.
 
 The fix of RASM and the test entries are ready as two patches for the ASPIS
 repository, and the EDDI bug as a bug report (`aspis-integration/`). All the
@@ -68,16 +68,19 @@ them, and runs:
    version that writes the result through an extra pointer parameter, so that
    the two copies of the program can receive two copies of the result;
 2. a data protection pass. **EDDI** (Oh et al., 2002) duplicates every
-   instruction and compares the two copies before stores, calls and
-   branches; **sEDDI** does not compare before stores; **FDSC** compares only
-   at the basic blocks that have several predecessors; **REDDI** hardens only
-   the functions and globals annotated with `to_harden` and what they use;
+   instruction and compares the two copies of the operands before stores,
+   calls and conditional branches (before a store ASPIS compares the value
+   to be stored, not the address); **sEDDI** does not compare before stores;
+   **FDSC** compares only in some basic blocks (those with several
+   predecessors according to the README of ASPIS, those with more than one
+   successor in the code of `b66a090`); **REDDI** hardens only the functions
+   and globals annotated with `to_harden` and what they use;
 3. a control-flow checking pass. **CFCSS** (Oh et al., 2002) updates a
    run-time signature with an XOR at the entry of each block and compares it
    with the signature of the block. **RASM** (Vankeirsbilck et al., 2017)
    checks the signature at the entry of each block and, before leaving the
-   block, adds a value that depends on the successor that is taken. ASPIS also
-   offers inter-RASM and RACFED, variants of RASM;
+   block, updates it with a value that depends on the successor that is taken.
+   ASPIS also offers inter-RASM and RACFED, variants of RASM;
 4. `DuplicateGlobals`, which keeps the duplicated global variables
    consistent.
 
@@ -304,20 +307,22 @@ confidence interval (Wilson score interval).
 
 : Size of the code (`.text`) and executed instructions relative to the
 baseline (geometric mean over the four applications), and number of
-consistency checks inserted by EDDI in the four applications.
+comparisons in the checks inserted by EDDI (total of the four applications).
 
 ![Code size and executed instructions relative to the unprotected program (bars: geometric mean over the four applications; dots: single applications).](figures/cost.svg)
 
 Data duplication is the expensive part. EDDI executes 3.74 times the
 instructions of the unprotected program (geometric mean over the
 applications, between 3.56x and 4.12x): every instruction is executed twice,
-and each of its 1283 checks adds comparisons and a branch. The code grows
+and every check adds one or more comparisons and a branch. The code grows
 much more than the execution (9.27x), because every function exists in up
 to four versions (original, `_ret`, `_dup`, `_ret_dup`), each check splits a
 block, and without optimisations every value goes through the stack. The
 control-flow techniques cost less: 1.65x the executed instructions for CFCSS
-and 2.33x for RASM. Combined with EDDI the costs add up: 5.46x with CFCSS and
-5.95x with RASM.
+and 2.33x for RASM. Combined with EDDI the cost is more than the sum of the
+two overheads (which would give 4.4x with CFCSS and 5.1x with RASM), because
+the signatures also protect the many blocks created by EDDI: 5.46x with
+CFCSS and 5.95x with RASM.
 
 ## 5.2 Register bit-flips
 
@@ -329,10 +334,14 @@ and 2.33x for RASM. Combined with EDDI the costs add up: 5.46x with CFCSS and
 the four applications), with the 95% confidence interval of the SDC rate.
 
 Register bit-flips are mostly harmless: in the unprotected programs 83.6%
-of them are masked (the register was not in use, or was overwritten before
-being read), 14.3% crash the program (for example a corrupted address) and
-2.11% silently corrupt the output. EDDI leaves no SDC in 2000 faults: with
-95% confidence its SDC rate is below 0.19%, more than ten times lower. Its
+of them are masked, 14.3% crash the program (for example a corrupted
+address) and 2.11% silently corrupt the output. More than half of the faults
+(54%) hit one of nine registers, `rbx` and `r8`-`r15`, where they never had an
+effect, because this code, compiled without optimisations, hardly uses
+them; over the other seven registers the SDC rate is 4.6%.
+
+With EDDI we observed no SDC in 2000 faults: with 95% confidence its SDC rate
+is below 0.19%, while that of the unprotected programs is above 1.56%. Its
 checks detect only 2.9% of the faults, but these are the dangerous ones: a
 wrong value is caught before it reaches a store, a call or a branch. The
 control-flow techniques alone leave 0.75% (CFCSS) and 0.80% (RASM), since a
@@ -340,6 +349,15 @@ signature only sees the bit-flips that change the path of the program.
 Combined with EDDI they leave one and four SDCs in 2000 faults (0.05% and
 0.20%): with so few cases these rates cannot be told apart from that of EDDI
 alone, as the intervals overlap.
+
+These few cases show that EDDI is not perfect, even if it left no SDC in this
+campaign (in a previous one, with a different injector and 4000 faults per
+configuration, it left 8, or 0.20%). The five faults hit `rbp` (three) and
+`r8` (two). The two copies of a local variable are both addressed through
+the frame pointer `rbp`, so a fault in it affects them together. More in
+general, a value can be corrupted between its check and its use, for example
+in a register that carries an argument of a call (`r8` is the fifth), and
+before a store the address is not compared.
 
 ## 5.3 Inverted branches
 
@@ -421,7 +439,7 @@ of them instead of 36.4%; the rest is detected by the checks of EDDI.
 : SDC rate (%) of inverted branches per application (500 faults each).
 
 The unprotected applications have similar SDC rates for register
-bit-flips, between 2.0% and 2.2%, and EDDI brings all of them to zero. With
+bit-flips, between 2.0% and 2.2%, and with EDDI we saw none in any of them. With
 500 faults per application the intervals are wide (1.1-3.6% for `aes128`),
 so only large differences between the applications would be visible. For
 inverted branches the unprotected applications do differ, from 68.4%
@@ -448,7 +466,9 @@ ASPIS are checked on them too. Nothing has been submitted yet.
 
 - The fault models cover the general purpose registers and the conditional
   jumps only. Faults in the floating-point registers (used by `fft` and
-  `pid_control`), in memory, and multiple faults are not injected.
+  `pid_control`), in memory, and multiple faults are not injected. The
+  register is chosen among all the 16, although this code uses about half of
+  them: with optimised code fewer faults would be masked.
 - 500 faults per application and configuration give wide intervals on the
   rates of single applications (for example 1.1-3.6% for the register SDC
   rate of `aes128`); the pooled rates (2000 faults) are more precise.
@@ -487,10 +507,7 @@ report.
 |---|---|
 | `benchmarks/` | the four applications |
 | `aspis-integration/` | the patches for ASPIS, the test entries, the bug report and its reproducer |
-| `fault_injection/gdb_inject.py` | one experiment, run inside gdb |
-| `fault_injection/campaign.py`, `campaign.toml` | the campaign: builds, golden runs with valgrind, experiments, results |
-| `fault_injection/analyze.py` | tables and figures |
-| `fault_injection/sdc_sites.py`, `check_jumps.py` | where the SDCs happened, and how many executed jumps belong to checks (Sections 5.3, 5.4) |
+| `fault_injection/` | one experiment, run inside gdb (`gdb_inject.py`); the campaign (`campaign.py`, `campaign.toml`); tables and figures (`analyze.py`); where the SDCs happened, and how many executed jumps belong to checks (`sdc_sites.py`, `check_jumps.py`) |
 | `results/` | logs of the harness, results of the campaign |
 | `report/` | this report (`report.md`, built by `build.py`) |
 
@@ -506,19 +523,21 @@ cd testing && pytest test.py -v > harness.log
 # 3. fault injection (needs gdb and valgrind; paths at the top of campaign.toml)
 python3 <repo>/fault_injection/campaign.py <repo>/fault_injection/campaign.toml
 # 4. tables, figures and this report
-python3 <repo>/fault_injection/analyze.py --campaign <repo>/results/fault_injection \
-    --before <repo>/results/fault_injection/before_fix --out <repo>/report \
-    --harness "first version, master=<repo>/results/compatibility/harness_master_first_version.log.gz" \
-    --harness "final, master=<repo>/results/compatibility/harness_master.log.gz" \
-    --harness "final, with patches=<repo>/results/compatibility/harness_fixed.log.gz"
-python3 <repo>/report/build.py
+cd <repo>
+python3 fault_injection/analyze.py --campaign results/fault_injection \
+    --before results/fault_injection/before_fix --out report \
+    --harness "first version, master=results/compatibility/harness_master_first_version.log.gz" \
+    --harness "final, master=results/compatibility/harness_master.log.gz" \
+    --harness "final, with patches=results/compatibility/harness_fixed.log.gz"
+python3 report/build.py
 ```
 
-The campaign takes about 40 minutes on a 4-core virtual machine, almost
-all spent by gdb (an experiment takes about 0.4 s, with four at a time). The run without the fix of RASM uses ASPIS `b66a090` without
-patches and the EDDI+RASM configuration alone. For the harness on the main
-branch, our entries are added with `pytest test.py --tests-file
-config/tests.toml <repo>/aspis-integration/flc_tests.toml`.
+`<repo>` is the directory of this project. The campaign takes about 40
+minutes on a 4-core virtual machine, almost all spent by gdb (an experiment
+takes about 0.4 s, with four at a time). The run without the fix of RASM uses
+ASPIS `b66a090` without patches and the EDDI+RASM configuration alone. For the
+harness on the main branch, our entries are added with `pytest test.py
+--tests-file config/tests.toml <repo>/aspis-integration/flc_tests.toml`.
 
 # References
 
