@@ -146,5 +146,6 @@
 
 1. Lancio `verifica_numeri.py`, che lo ricalcola dai dati grezzi: 42 SDC su 1995
    guasti. Posso anche aprire `raw.csv.gz` e contarle.
-2. No. L'eseguibile è un altro e i guasti cadono in punti diversi. Una SDC su 2000 è lo
-   0,05%, dentro l'intervallo 0-0,19%.
+2. No. L'eseguibile non è identico, e l'effetto di certi guasti dipende anche dalla
+   macchina. Una SDC su 2000 è lo 0,05%, dentro l'intervallo 0-0,19%. Quando l'abbiamo
+   rifatta noi, le SDC di EDDI+RASM sui registri sono passate da 4 a 2.

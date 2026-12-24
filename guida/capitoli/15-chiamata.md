@@ -38,7 +38,7 @@
 | 10. Bit-flip | con EDDI non abbiamo visto nessuna SDC nei registri | da 2,11% a 0 su 2000 |
 | 11. Salti invertiti | solo RASM vede i salti sbagliati del programma | da 79,3% a 0,70% |
 | 12-13. RASM | aggiungere EDDI peggiorava RASM; una riga corretta | da 9,70% a 0 su 2000; costo +13% |
-| 14. Integrazione | due patch e un bug report, **non ancora inviati** | le tre domande |
+| 14. Integrazione | due patch e un bug report, **non ancora inviati** | su `fix-eddi`: da 95 a 0 SDC su 1000 |
 | 15. Limiti | ditelo voi, prima che ve lo chiedano | |
 | 16. Uso dell'IA | dichiarato, come avevano chiesto | |
 | 17. Fine | chiedete se vogliono altro nel report | |

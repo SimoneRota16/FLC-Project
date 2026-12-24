@@ -58,6 +58,29 @@ def pooled(outcomes):
     return agg
 
 
+def ripetizione(titolo, prima, dopo):
+    """Confronta la campagna del report con quella rifatta da zero."""
+    chiave = lambda r: (r["application"], r["config"], r["model"], r["id"])
+    a, b = {chiave(r): r for r in prima}, {chiave(r): r for r in dopo}
+    uguali = [k for k in a if all(a[k][c] == b[k][c] for c in ("address", "occurrence", "target", "bit"))]
+    diversi = [k for k in uguali if a[k]["outcome"] != b[k]["outcome"]]
+    print("== %s rifatta da zero: %d esperimenti, %d identici (stessa istruzione, stesso passaggio, stesso bit);" % (
+        titolo, len(b), len(uguali)))
+    print("   di questi %d (%s%%) con lo stesso esito; i %d diversi sono guasti in %s" % (
+        len(uguali) - len(diversi), pct(len(uguali) - len(diversi), len(uguali), 2), len(diversi),
+        dict(collections.Counter(a[k]["target"] for k in diversi))))
+    sdc = lambda x: collections.Counter(k[1:3] for k, r in x.items() if r["outcome"] == "sdc")
+    n = lambda x: collections.Counter(k[1:3] for k, r in x.items() if r["outcome"] != "not_injected")
+    sa, sb, na, nb = sdc(a), sdc(b), n(a), n(b)
+    print("   SDC in tutto: %d, poi %d" % (sum(sa.values()), sum(sb.values())))
+    for model in ("reg", "branch"):
+        for c in CONFIGS:
+            if na[(c, model)]:
+                k = (c, model)
+                print("   %-6s %-11s SDC %4d (%s%%), poi %4d (%s%%)" % (
+                    model, c, sa[k], pct(sa[k], na[k], 2), sb[k], pct(sb[k], nb[k], 2)))
+
+
 def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
@@ -146,6 +169,23 @@ def main():
         sum(times) / len(times), times[len(times) // 2]))
     print("== righe delle applicazioni: " + ", ".join(
         "%s %d" % (a, sum(1 for _ in open(os.path.join(proj, "benchmarks", a + ".c")))) for a in APPS))
+
+    rep = os.path.join(res, "fault_injection/repeat")
+    ripetizione("campagna", raw, rows(os.path.join(rep, "raw.csv.gz")))
+    ripetizione("campagna senza la correzione di RASM", rawb, rows(os.path.join(rep, "before_fix/raw.csv.gz")))
+    for d, m in (("", me), ("before_fix/", list(before.values()))):
+        k = lambda r: (r["application"], r["config"])
+        nuove = {k(r): r for r in rows(os.path.join(rep, d + "metrics.csv"))}
+        print("   istruzioni eseguite e confronti %s: %s" % (
+            d or "nei 24 programmi",
+            "uguali" if all(r[c] == nuove[k(r)][c] for r in m for c in ("executed_instructions", "comparisons"))
+            else "DIVERSI"))
+
+    for nome in ("without_fix", "with_fix"):
+        c = collections.Counter(r["outcome"] for r in rows(
+            os.path.join(res, "fault_injection/fix_eddi", nome + ".csv.gz")))
+        print("== EDDI+RASM sul ramo fix-eddi, salti invertiti, %s: %d SDC su %d %s" % (
+            nome, c["sdc"], sum(c.values()), dict(c)))
 
     print("== log dei test di ASPIS")
     line = re.compile(r"^test\.py::test_aspis\[(.+?)-(--no-cfc|--cfcss|--rasm|--racfed|--inter-rasm)-"

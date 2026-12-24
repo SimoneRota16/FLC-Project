@@ -74,25 +74,27 @@ personale): se preferite quello del Politecnico, cambiatelo prima di inviarla.
 2. Nel ramo `fix-eddi` il bug di EDDI non c'è più. Una issue serve ancora?
 3. Quattro applicazioni bastano come test di regressione?
 
-## Che cosa si sta muovendo in ASPIS
+## Che cosa si sta muovendo in ASPIS {#muovendo}
 
-ASPIS è un progetto vivo, e i supervisori sanno a memoria a che punto è. Questo
-è quello che si vede sul repository pubblico il 24 dicembre 2026:
+I supervisori lo sanno a memoria. Sul repository pubblico, il 24 dicembre 2026,
+si vede questo:
 
 - il ramo principale (`master`) è ancora fermo a `b66a090`, la versione che
   abbiamo usato noi;
 - **la patch di RASM serve ancora**: l'eccezione sbagliata è al suo posto in
-  tutti i rami e in tutte le pull request dal 2025 in poi, `fix-eddi` compreso.
-  Le nostre due patch si applicano senza conflitti anche lì;
+  tutti i rami e in tutte le pull request dal 2025 in poi. L'abbiamo misurato su
+  `fix-eddi`: su 1000 salti invertiti EDDI+RASM lascia passare **95 SDC**, e con la
+  nostra patch **nessuna**. Le due patch si applicano senza conflitti anche lì;
 - **il bug di EDDI è già risolto in un ramo**: in `fix-eddi`, di Emilio
-  Corigliano (ultima modifica il 24 novembre), la funzione che contiene il bug
-  è stata riscritta. L'abbiamo provato: il riproduttore e la prima versione
-  delle applicazioni funzionano con tutte le 55 combinazioni. Quel ramo però non
-  è ancora in `master`: per questo la seconda domanda è formulata così;
-- **in `fix-eddi` c'è un effetto collaterale**: le funzioni di libreria vengono
-  chiamate due volte, una per copia, tranne `printf` e poche altre. Per `strcpy`
-  è giusto, ma `puts("ok")` stampa `ok` due volte. Se la conversazione arriva
-  lì, è un'osservazione utile;
+  Corigliano (ultima modifica il 24 novembre), la funzione con il bug è stata
+  riscritta. L'abbiamo provato: il riproduttore e la prima versione delle
+  applicazioni funzionano con tutte le 55 combinazioni. Ma quel ramo non è ancora
+  in `master`: da qui la seconda domanda;
+- **in `fix-eddi` ci sono due effetti collaterali**, utili se la conversazione
+  arriva lì. Le funzioni di libreria, tranne `printf` e poche altre, vengono
+  chiamate due volte: per `strcpy` è giusto, ma `puts("ok")` stampa `ok` due volte.
+  E prima di passare un array globale a una funzione EDDI ne confronta tutti gli
+  elementi uno per uno, senza un ciclo: il codice di `huffman` passa da 32 a 670 KB;
 - altri stanno proponendo nuovi test e uno script di fault injection
   (`testing/fault_injection/inject.py`, in una pull request di settembre). Quello
   cambia un bit nel *codice* del programma prima di lanciarlo; il nostro cambia

@@ -37,4 +37,9 @@ Written by `../fault_injection/campaign.py`:
   `outcome`, `exit` status (-1 if killed by a signal), `signal`, `time_ms`
   (duration of the experiment with gdb);
 - `before_fix/`: the same files for EDDI+RASM compiled with ASPIS without
-  patch 0001 (the RASM bug of the report).
+  patch 0001 (the RASM bug of the report);
+- `repeat/`: the same files (`before_fix/` included) for a second run of
+  everything on a new virtual machine, after installing LLVM and ASPIS again.
+  The report uses it only to say how repeatable the results are (Appendix A);
+- `fix_eddi/`: 1000 inverted branches in EDDI+RASM compiled with the branch
+  `fix-eddi` of ASPIS (`8c33a30`), without and with patch 0001 (Section 6).

@@ -61,8 +61,8 @@ Per i bit-flip si sorteggiano anche il registro (uno dei 16 generali) e il bit
 (da 0 a 63). Per i salti invertiti si sorteggia solo fra i salti condizionali.
 
 I sorteggi sono riproducibili: il generatore di numeri casuali parte sempre
-dallo stesso seme, quindi rifacendo la campagna si ottengono gli stessi
-esperimenti.
+dallo stesso seme, quindi con gli stessi eseguibili si ottengono gli stessi
+esperimenti. (Rifacendo tutto da zero qualcosa cambia: sezione [[da-zero]].)
 
 ## Il guasto, con gdb {#script}
 

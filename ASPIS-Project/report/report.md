@@ -301,7 +301,8 @@ execution does not exist: valgrind counts the few instructions of the PLT
 stubs, through which the programs call the C library, together with the
 calling instruction. They are left out; the other experiments are still
 uniform over the real executions. Each proportion is given with its 95%
-confidence interval (Wilson score interval).
+confidence interval (Wilson score interval). A second run of everything, on
+another machine, gave almost the same numbers (Appendix A).
 
 # 5. Results
 
@@ -475,18 +476,20 @@ branch of ASPIS:
 | `patches/0002-...` | test: add the four applications to `testing/tests/c/applications/` and to `tests.toml` |
 | `bug_report.md` | the EDDI bug of Section 3.2, with the reproducer `reproducers/string_literal.c` |
 
-The patches were produced with `git format-patch` and apply with `git am`
-on `b66a090`. With them, `pytest test.py` runs our applications with the 55
-combinations together with the existing tests, so that future changes of
-ASPIS are checked on them too. Nothing has been submitted yet.
+The patches apply with `git am` on `b66a090`. With them, `pytest test.py` runs
+our applications with the 55 combinations together with the existing tests, so
+that future changes of ASPIS are checked on them too. They also apply to the
+branch `fix-eddi` (`8c33a30`), which still has the bug of RASM: of 1000 inverted
+branches, EDDI+RASM leaves 95 SDCs without patch 0001 and none with it. Nothing
+has been submitted yet.
 
 # 7. Limitations
 
 - The fault models cover the general purpose registers and the conditional
   jumps only. Faults in the floating-point registers (used by `fft` and
   `pid_control`), in memory, and multiple faults are not injected. The
-  register is chosen among all the 16, although this code uses about half of
-  them: with optimised code fewer faults would be masked.
+  register is chosen among all 16, but this code uses about half of them: with
+  optimised code fewer faults would be masked.
 - 500 faults per application and configuration give wide intervals on the
   rates of single applications (for example 1.1-3.6% for the register SDC
   rate of `aes128`); the pooled rates (2000 faults) are more precise.
@@ -526,9 +529,9 @@ report.
 
 # Appendix A. Reproducing the results
 
-The repository contains the applications (`benchmarks/`), the patches, the
-test entries and the bug report (`aspis-integration/`), the scripts of the
-campaign and of the analysis (`fault_injection/`), the logs and the data
+The directory of this project, `<repo>` below, contains the applications
+(`benchmarks/`), the patches, the test entries and the bug report
+(`aspis-integration/`), the scripts (`fault_injection/`), the logs and the data
 (`results/`) and this report (`report/`).
 
 ```bash
@@ -542,8 +545,7 @@ cmake -B build -G Ninja -DLLVM_DIR=<llvm>/lib/cmake/llvm && cmake --build build
 cd testing && pytest test.py -v > harness.log
 # 3. fault injection (needs gdb and valgrind; paths at the top of campaign.toml)
 python3 <repo>/fault_injection/campaign.py <repo>/fault_injection/campaign.toml
-# 4. tables, figures and this report
-cd <repo>
+# 4. tables, figures and this report (from <repo>)
 python3 fault_injection/analyze.py --campaign results/fault_injection \
     --before results/fault_injection/before_fix --out report \
     --harness "first version, master=results/compatibility/harness_master_first_version.log.gz" \
@@ -552,18 +554,24 @@ python3 fault_injection/analyze.py --campaign results/fault_injection \
 python3 report/build.py
 ```
 
-`<repo>` is the directory of this project. The campaign takes about 40
-minutes on a 4-core virtual machine, almost all spent by gdb (an experiment
-takes about 0.4 s, with four at a time). The run without the fix of RASM uses
-ASPIS `b66a090` without patches and the EDDI+RASM configuration alone. For the
-harness on the main branch, apply only patch 0002, which adds the tests.
+The campaign takes about 40 minutes on a 4-core virtual machine (0.4 s for each
+experiment, almost all spent by gdb). The run without the fix of RASM uses ASPIS
+`b66a090` without patches and EDDI+RASM alone. For the harness on the main
+branch, apply only patch 0002, which adds the tests.
+
+**Repeatability.** We repeated everything from scratch on a second machine. The
+2860 builds of the harness gave the same outcomes, and the campaign 2783 SDCs
+instead of 2788 (`results/fault_injection/repeat/`): for each configuration, the
+same number for the inverted branches, and at most two more or fewer for the
+register bit-flips (without the fix of RASM, again 194 and 3). The faults are
+drawn with fixed seeds, but EDDI can give a slightly different binary at each
+build, and the effect of a fault in `rbp` or `rsp` depends on where the stack is.
 
 # References
 
 1. D. Baroffio, F. Reghenzani, W. Fornaciari. *Enhanced Compiler Technology
-   for Software-based Hardware Fault Detection*. ACM Transactions on Design
-   Automation of Electronic Systems 29(5), article 91, 2024.
-   doi:10.1145/3660524.
+   for Software-based Hardware Fault Detection*. ACM TODAES 29(5),
+   article 91, 2024. doi:10.1145/3660524.
 2. N. Oh, P. P. Shirvani, E. J. McCluskey. *Error detection by duplicated
    instructions in super-scalar processors*. IEEE Transactions on
    Reliability 51(1), 2002. doi:10.1109/24.994913.
@@ -576,5 +584,4 @@ harness on the main branch, apply only patch 0002, which adds the tests.
 5. ASPIS repository, https://github.com/HEAPLab/ASPIS (commit `b66a090`).
 6. H. Schirmeier, C. Borchert, O. Spinczyk. *Avoiding Pitfalls in
    Fault-Injection Based Comparison of Program Susceptibility to Soft
-   Errors*. IEEE/IFIP International Conference on Dependable Systems and
-   Networks (DSN), pp. 319-330, 2015.
+   Errors*. IEEE/IFIP DSN 2015, pp. 319-330.

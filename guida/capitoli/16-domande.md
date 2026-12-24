@@ -161,7 +161,7 @@ proseguire. Poi si confronta il risultato con quello giusto. Capitolo
 [[iniezione]].
 
 **26. Perché gdb, e non uno strumento fatto apposta?**
-Perché fa già tutto quello che serve e bastano 72 righe di script, facili da
+Perché fa già tutto quello che serve e bastano 45 righe di codice, facili da
 controllare. È più lento: circa 0,4 secondi a esperimento.
 
 **27. Perché l'istante si sceglie fra le istruzioni eseguite?**
@@ -185,7 +185,8 @@ programma vero non ce l'ha. Succede in quasi tre SDC su quattro.
 Ognuna viene da circa 2000 guasti e ha un intervallo di confidenza al 95%: per
 esempio 2,11% vuol dire fra 1,56 e 2,83. Usiamo la formula di Wilson perché
 funziona anche con zero casi: 0 su 2000 vuol dire "meno dello 0,19%", non "mai".
-Capitolo [[campagna]].
+Abbiamo anche rifatto tutta la campagna su un'altra macchina: 2783 SDC invece
+di 2788. Capitolo [[campagna]] e appendice [[verifica]].
 
 ## I risultati
 
@@ -205,7 +206,7 @@ Con numeri così piccoli non si può dire: i due intervalli si sovrappongono (fi
 cambiato insieme le due copie di EDDI, RASM non c'entra. Provocando gli stessi guasti
 nei programmi con il solo EDDI, 3 dei 4 danno una SDC anche lì. Sezione [[registri]].
 
-**34. Perché l'83% dei guasti nei registri non fa niente?**
+**34. Perché oltre l'83% dei guasti nei registri non fa niente?**
 Perché più della metà cade in registri che questi programmi non usano quasi mai
 (`rbx` e da `r8` a `r15`). Molti degli altri colpiscono un valore che è già stato
 usato, o bit che il programma non legge.
@@ -213,7 +214,7 @@ usato, o bit che il programma non legge.
 **35. Da dove vengono i crash?**
 Per l'88% da `rsp` e `rbp`, i puntatori allo stack. Cambiandone un bit il programma
 cerca le sue variabili nel posto sbagliato. Tre volte su quattro il segnale è
-`SIGSEGV`; negli altri casi è `SIGBUS`, che Linux usa quando l'indirizzo sullo
+`SIGSEGV`; quasi tutte le altre è `SIGBUS`, che Linux usa quando l'indirizzo sullo
 stack ha una forma che il processore non accetta.
 
 **36. ★ Se EDDI non vede i salti sbagliati, perché ne rileva il 77%?**
@@ -249,5 +250,6 @@ Quattro programmi. Il bug di EDDI evitato, non corretto. Sono nella sezione 7 de
 report.
 
 **42. Avete già mandato le modifiche ad ASPIS?**
-No. Le patch si applicano sulla versione `b66a090`, e anche sul ramo `fix-eddi`; il
-bug report è pronto. Ma prima volevamo parlarne con voi.
+No, prima volevamo parlarne con voi. Le patch si applicano sulla versione `b66a090` e
+anche sul ramo `fix-eddi`, dove quella di RASM serve ancora: su 1000 salti invertiti
+EDDI+RASM lascia 95 SDC senza la patch e nessuna con la patch. Sezione [[muovendo]].

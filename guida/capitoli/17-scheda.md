@@ -38,4 +38,5 @@ risultato sbagliato e nessun allarme, il caso peggiore.
 
 **Altri numeri.** 55 combinazioni di tecniche per programma, 220 in tutto. Campagna:
 4 programmi × 6 configurazioni × 2 tipi di guasto × 500 = 24.000 guasti, più 4000
-prima della correzione. ASPIS `b66a090`, LLVM 21.1.8.
+prima della correzione. Rifatta da zero: 2783 SDC invece di 2788. ASPIS `b66a090`,
+LLVM 21.1.8.

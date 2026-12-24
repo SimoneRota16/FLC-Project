@@ -33,7 +33,7 @@ const { chromium } = require('playwright');
   await page.emulateMedia({ media: 'print' });
   await page.pdf({
     path: process.argv[3], format: 'A4', printBackground: true, preferCSSPageSize: true,
-    displayHeaderFooter: true, headerTemplate: '<span></span>',
+    outline: true, tagged: true, displayHeaderFooter: true, headerTemplate: '<span></span>',
     footerTemplate: '<div style="width:100%;font-family:Inter,sans-serif;font-size:7.5pt;color:#898781;' +
       'text-align:center;"><span class="pageNumber"></span> / <span class="totalPages"></span></div>',
   });

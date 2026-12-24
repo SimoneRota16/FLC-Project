@@ -137,9 +137,8 @@ cambia.)
 ### RASM {#rasm}
 
 **RASM** (*Random Additive Signature Monitoring*; Vankeirsbilck e altri, 2017)
-aggiorna `S` anche **prima di uscire** da un blocco, e lo fa usando la stessa
-condizione del salto. Ogni blocco ha due numeri: la firma `sig` e un
-correttivo `sub`.
+aggiorna `S` anche **prima di uscire** da un blocco, con la stessa condizione del
+salto. Ogni blocco ha due numeri: la firma `sig` e un correttivo `sub`.
 
 ```c
 S = S - (c ? adj_T : adj_F);               /* alla fine di A, prima del salto */

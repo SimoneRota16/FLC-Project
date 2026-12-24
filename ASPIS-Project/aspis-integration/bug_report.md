@@ -57,10 +57,15 @@ the branch `fix-eddi` (`8c33a30`, 24 November 2026), which rewrites the
 function: there the reproducer, the two examples above and the first version
 of our applications work with all the 55 combinations.
 
-One side effect to know on `fix-eddi`: the library functions without a body
-are now called twice, once per copy, except `printf`, `rand` and the C++
-streams and threads. This is right for `strcpy`, but `puts("ok")` prints `ok`
-twice.
+Two side effects to know on `fix-eddi`:
+
+- the library functions without a body are now called twice, once per copy,
+  except `printf`, `rand` and the C++ streams and threads. This is right for
+  `strcpy`, but `puts("ok")` prints `ok` twice;
+- before a call that receives a global array, the two copies of the whole array
+  are compared, one element at a time and without a loop. With our `huffman`
+  (`--eddi --no-cfc`) the comparisons go from 431 to 12,062, and the code from
+  32 to 670 KB.
 
 ## How we found it
 

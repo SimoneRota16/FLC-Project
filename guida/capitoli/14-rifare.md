@@ -25,7 +25,7 @@ con un programma diverso da quello usato per il report, tutte le percentuali,
 gli intervalli e i costi. Se vi chiedono "da dove viene questo numero?", è il
 posto giusto dove guardare.
 
-## Da zero, con ASPIS
+## Da zero, con ASPIS {#da-zero}
 
 Oltre a gcc, gdb e valgrind servono CMake, Ninja e Python 3.11 o successivo con
 `pytest`, `pytest-timeout` e `matplotlib`. `<repo>` è la cartella di questo
@@ -62,11 +62,18 @@ in `out.ll` si vede tutto quello che è stato aggiunto. Il comando per rifare
 tabelle, figure e PDF del report è nell'appendice A del report.
 
 ::: {.attenzione}
-I numeri della campagna possono cambiare di poco. Con gli stessi eseguibili
-esperimenti ed esiti sono identici, perché i sorteggi partono sempre dallo stesso
-seme. Ma **ricompilando** con EDDI l'eseguibile può venire un po' diverso (EDDI
-visita le istruzioni in un ordine che dipende da dove il compilatore le ha messe
-in memoria), e allora cambiano anche i bersagli dei guasti.
+I sorteggi partono sempre dallo stesso seme, ma i numeri della campagna possono
+cambiare di poco, per due motivi:
+
+- ricompilando con EDDI, **l'eseguibile può venire un po' diverso** (EDDI visita le
+  istruzioni in un ordine che dipende da dove il compilatore le ha messe in
+  memoria), e allora qualche guasto cade in un altro punto;
+- **l'effetto di un guasto in `rbp` dipende da dove si trova lo stack**, che cambia con
+  le variabili d'ambiente del computer. Lo stesso guasto può dare una SDC su una
+  macchina e un crash su un'altra.
+
+Noi abbiamo rifatto tutto da zero: 2783 SDC invece di 2788, e le stesse conclusioni
+(appendice [[verifica]]).
 :::
 
 ## Quale file fa cosa
@@ -82,6 +89,8 @@ in memoria), e allora cambiano anche i bersagli dei guasti.
 | `fault_injection/analyze.py` | 296 | tabelle e figure del report |
 | `results/fault_injection/raw.csv.gz` | 24.000 | tutti gli esperimenti, uno per riga |
 | `results/fault_injection/before_fix/` | 4000 | gli stessi dati per EDDI+RASM senza la correzione |
+| `results/fault_injection/repeat/` | 28.000 | la campagna rifatta da zero (appendice [[verifica]]) |
+| `results/fault_injection/fix_eddi/` | 2000 | EDDI+RASM sul ramo `fix-eddi`, senza e con la nostra patch |
 | `results/compatibility/*.log.gz` | | i risultati dei test di ASPIS, nelle tre situazioni della sezione [[compat]] |
 | `report/report.md` | | il testo del report; `report/build.py` ne fa il PDF |
 
