@@ -116,8 +116,8 @@ di sola lettura e il programma va in crash. Sezione [[bug-eddi]].
 **18. Perché non l'avete corretto?**
 La correzione vera è riscrivere quella funzione: copiare la dimensione giusta e
 saltare ciò che la funzione chiamata non può modificare. È un intervento delicato
-nel codice di EDDI, e nel ramo `fix-eddi` di ASPIS qualcuno lo sta già facendo.
-Non abbiamo ancora provato il nostro riproduttore su quel ramo.
+nel codice di EDDI, e gli autori di ASPIS lo stanno già facendo: nel ramo
+`fix-eddi` il nostro riproduttore funziona.
 
 **19. Cambiare i programmi per far passare i test non è un trucco?**
 Lo sarebbe se l'avessimo nascosto. Il bug è descritto e si riproduce con cinque
@@ -246,5 +246,5 @@ Quattro programmi. Il bug di EDDI evitato, non corretto. Sono nella sezione 7 de
 report.
 
 **42. Avete già mandato le modifiche ad ASPIS?**
-No. Le patch si applicano sulla versione `b66a090` e il bug report è pronto, ma
-prima volevamo parlarne con voi.
+No. Le patch si applicano sulla versione `b66a090`, e anche sul ramo `fix-eddi`; il
+bug report è pronto. Ma prima volevamo parlarne con voi.

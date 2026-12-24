@@ -74,6 +74,17 @@ essere scritto, passato a una funzione o usato per decidere un salto.
    variabili, e `r8` (2 volte), che porta un argomento di una funzione dopo che
    è già stato controllato.
 
+::: {.approfondire}
+**Una SDC che sfugge a EDDI e a RASM, passo per passo.** L'abbiamo seguita con gdb
+in `pid_control`. Il guasto inverte il bit 20 di `rbp`: da quel momento `rbp` punta
+un megabyte più in basso, in una parte dello stack mai usata, piena di zeri. Il
+programma crede che tutte le sue variabili locali valgano zero. **EDDI** confronta
+le due copie: 0 e 0, uguali. **RASM** aveva la firma nella stessa zona, ma quel
+blocco finisce con un controllo di EDDI, e lì la firma si riscrive con una costante
+(sezione [[rasm]]): torna giusta da sola. Il contatore del ciclo è tornato a 0, la
+simulazione ricomincia da capo e il risultato è sbagliato.
+:::
+
 **Le firme da sole aiutano poco** (0,75% e 0,80%). Una firma non vede un valore
 sbagliato. Vede i guasti che cambiano il percorso e quelli che colpiscono la
 firma stessa: più della metà dei suoi rilevamenti sono guasti in `rbp`,

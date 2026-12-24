@@ -38,12 +38,29 @@ are the same address in `.rodata` (here the two copies of the parameter
 `label`), so the store writes into read-only memory and the program crashes.
 Independently of this case, the copy is always 8 bytes (the size of a
 pointer), whatever the pointed type: it overflows objects smaller than 8 bytes
-and synchronises only the first 8 bytes of larger ones.
+and synchronises only the first 8 bytes of larger ones. Two examples, without
+any fault:
 
-The function is unchanged on the `master` branch (still `b66a090` on 23
-December 2026). The branch `fix-eddi` rewrites it (the size of the copy comes
-from the deduced type of the argument); we have not run the reproducer there,
-so check it first.
+- `int a = 1, n = 0, b = 2; sscanf("12", "%d", &n);` followed by a `printf` of
+  the three variables: the 8 bytes written to the 4-byte duplicate of `n`
+  overwrite `b`. EDDI and sEDDI stop the program with `DataCorruption`; FDSC
+  prints `1 12 1` instead of `1 12 2` (only inter-RASM happens to hide the
+  problem).
+- `char s[32]; strcpy(s, "0123456789abcdef");` followed by a test on `s[12]`:
+  the duplicate holds only the first 8 characters, and EDDI, sEDDI and FDSC
+  stop the program with `DataCorruption`.
+
+## Status of the branches
+
+The bug is on `master`, still `b66a090` on 24 December 2026. It is **not** on
+the branch `fix-eddi` (`8c33a30`, 24 November 2026), which rewrites the
+function: there the reproducer, the two examples above and the first version
+of our applications work with all the 55 combinations.
+
+One side effect to know on `fix-eddi`: the library functions without a body
+are now called twice, once per copy, except `printf`, `rand` and the C++
+streams and threads. This is right for `strcpy`, but `puts("ok")` prints `ok`
+twice.
 
 ## How we found it
 

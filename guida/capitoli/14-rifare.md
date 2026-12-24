@@ -44,7 +44,7 @@ cmake -B build -G Ninja -DLLVM_DIR=<llvm>/lib/cmake/llvm && cmake --build build
 
 # 3. proteggere un programma ed eseguirlo
 ./aspis.sh --llvm-bin <llvm>/bin --eddi --rasm <repo>/ASPIS-Project/benchmarks/aes128.c \
-    -o aes128 --build-dir /tmp/aes --no-cleanup && ./aes128
+    -o aes128 --build-dir /tmp/aes --no-cleanup && /tmp/aes/aes128
 less /tmp/aes/out.ll                   # l'IR con le protezioni: cercate VerificationBB
 
 # 4. i test di compatibilità: circa 9 minuti

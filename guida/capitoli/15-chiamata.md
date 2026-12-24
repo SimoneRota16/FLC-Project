@@ -80,7 +80,7 @@ controlli: è la cosa che noi non sappiamo.
 - [ ] Abbiamo aperto: le slide, il report in PDF, la patch 0001 e
   `bug_report.md`.
 - [ ] Abbiamo una copia delle slide in PDF, se il sito non si aprisse.
-- [ ] Abbiamo controllato se ASPIS è cambiato: il 23 dicembre questo comando
+- [ ] Abbiamo controllato se ASPIS è cambiato: il 24 dicembre questo comando
   rispondeva `b66a090…` per `master` e `8c33a30…` per `fix-eddi`.
 
 ```bash
@@ -90,7 +90,7 @@ git ls-remote https://github.com/HEAPLab/ASPIS master fix-eddi
 ## Dopo la chiamata
 
 - **Se chiedono modifiche al report**: si cambia `ASPIS-Project/report/report.md`
-  e si ricostruisce il PDF con `python3 report/build.py`.
+  e si ricostruisce il PDF con `python3 ASPIS-Project/report/build.py`.
 - **Se vogliono le patch o la issue**: i passi sono nel capitolo
   [[integrazione]]. Prima decidete con quale nome ed e-mail.
 - **Se vogliono altre applicazioni**: si aggiunge il programma con le regole del

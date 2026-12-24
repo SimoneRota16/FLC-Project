@@ -47,8 +47,10 @@ lettura (`.rodata`). La scrittura finisce lì, e il sistema operativo uccide il
 programma.
 
 C'è poi un difetto più generale: si copiano sempre 8 byte, la dimensione di un
-*puntatore*, qualunque sia la cosa puntata. Per un `int` sono troppi, per un
-array di 100 byte troppo pochi.
+*puntatore*, qualunque sia la cosa puntata. Per un array di 100 byte sono troppo
+pochi; per un `int`, che ne occupa 4, sono troppi: la copia sborda sulla
+variabile accanto. Dopo `sscanf("12", "%d", &n)`, per esempio, EDDI ferma il
+programma per un guasto che non c'è mai stato.
 
 **Perché alcune `printf` funzionano?** `printf("SUCCESS\n")` riceve la stringa
 come costante, e EDDI le costanti le salta. Il problema nasce quando la stringa
@@ -62,8 +64,12 @@ semplici:
 
 1. **aggirarlo**: le applicazioni stampano solo stringhe scritte direttamente
    nella `printf`. Stesso output, e passano tutti i test;
-2. **segnalarlo**: `aspis-integration/bug_report.md` contiene il riproduttore,
+2. **descriverlo**: `aspis-integration/bug_report.md` contiene il riproduttore,
    la causa e una possibile correzione, pronto da inviare agli autori.
+
+Gli autori ci stanno già lavorando: nel ramo `fix-eddi` quella funzione è stata
+riscritta, e lì il riproduttore e la prima versione delle nostre applicazioni
+funzionano con tutte le 55 combinazioni.
 
 ## Il bug di RASM: un controllo che mancava {#bug-rasm}
 
@@ -145,8 +151,8 @@ istruzioni della baseline, invece di 5,25 (+13%).
 un'eccezione (nei nostri programmi in C non ce ne sono), e i blocchi il cui
 nome comincia con `RASM_`. Questa seconda parte in pratica non serve: RASM
 prepara l'elenco dei blocchi prima di crearne di nuovi, quindi non visita mai i
-suoi. L'abbiamo lasciata perché gli esperimenti sono stati fatti con questa
-versione; toglierla non cambierebbe niente.
+suoi. L'abbiamo provato: togliendola, il codice prodotto è lo stesso per tutti i
+51 programmi di prova che si compilano.
 :::
 
 ## Cosa si impara dai due bug

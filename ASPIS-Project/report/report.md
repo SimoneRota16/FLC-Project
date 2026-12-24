@@ -208,7 +208,9 @@ the argument points to a string literal, the two copies of the pointer are
 the same read-only address (the two copies of the parameter `label`, or of
 the `?:`), so the store makes the program crash. The fixed size of the copy
 is wrong in general too: it overflows objects smaller than 8 bytes and
-synchronises only the first 8 bytes of larger ones.
+synchronises only the first 8 bytes of larger ones. For example, after
+`sscanf("12", "%d", &n)`, with `n` an `int`, it overwrites the variable next
+to the duplicate of `n`, and EDDI reports a corruption that did not happen.
 
 **What we did.** The applications now print only literal strings
 (`printf("SUCCESS\n")` instead of `printf("%s\n", ok ? "SUCCESS" : "FAIL")`),
@@ -216,9 +218,9 @@ with the same output; a comment at the top of each file explains why. With
 this change all the 220 builds pass on the main branch (table above). We
 did not change EDDI: the bug is described, with the reproducer, the analysis
 and a possible fix, in `aspis-integration/bug_report.md`, ready to be
-reported to the maintainers. The public branch `fix-eddi` of ASPIS is
-rewriting this function (last commit of 24 November 2026); we have not tried
-the reproducer on it yet.
+reported to the maintainers. The public branch `fix-eddi` of ASPIS rewrites
+this function: there (commit `8c33a30`, 24 November 2026) the reproducer and
+the first version of our applications work with all the 55 combinations.
 
 ## 3.3 No regressions
 
@@ -547,8 +549,7 @@ python3 report/build.py
 minutes on a 4-core virtual machine, almost all spent by gdb (an experiment
 takes about 0.4 s, with four at a time). The run without the fix of RASM uses
 ASPIS `b66a090` without patches and the EDDI+RASM configuration alone. For the
-harness on the main branch, our entries are added with `pytest test.py
---tests-file config/tests.toml <repo>/aspis-integration/flc_tests.toml`.
+harness on the main branch, apply only patch 0002, which adds the tests.
 
 # References
 

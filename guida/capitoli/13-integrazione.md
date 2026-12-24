@@ -58,8 +58,8 @@ accettare la correzione e discutere dei test, o viceversa.
 3. Applicate le patch su un ramo del fork e pubblicatelo.
 4. Aprite una **pull request**: è la richiesta di accettare le vostre modifiche
    nel repository originale. Decide chi lo gestisce.
-5. Per il bug di EDDI aprite una **issue**, cioè una segnalazione, con il testo
-   di `bug_report.md`.
+5. Per il bug di EDDI, se vi dicono che serve, aprite una **issue**, cioè una
+   segnalazione, con il testo di `bug_report.md`.
 
 ::: {.attenzione}
 Pull request e issue sono pubbliche e portano il vostro nome. Anche la patch
@@ -71,22 +71,28 @@ personale): se preferite quello del Politecnico, cambiatelo prima di inviarla.
 
 1. Preferite una sola pull request con le due patch, o la correzione di RASM da
    sola?
-2. Il bug di EDDI c'è ancora nel ramo `fix-eddi`? Se sì, apriamo una issue?
+2. Nel ramo `fix-eddi` il bug di EDDI non c'è più. Una issue serve ancora?
 3. Quattro applicazioni bastano come test di regressione?
 
 ## Che cosa si sta muovendo in ASPIS
 
 ASPIS è un progetto vivo, e i supervisori sanno a memoria a che punto è. Questo
-è quello che si vede sul repository pubblico il 23 dicembre 2026:
+è quello che si vede sul repository pubblico il 24 dicembre 2026:
 
 - il ramo principale (`master`) è ancora fermo a `b66a090`, la versione che
   abbiamo usato noi;
-- **la patch di RASM serve ancora**: in tutti i rami e in tutte le pull request
-  l'eccezione sbagliata è ancora al suo posto;
-- **il bug di EDDI potrebbe sparire da solo**: nel ramo `fix-eddi`, di Emilio
+- **la patch di RASM serve ancora**: l'eccezione sbagliata è al suo posto in
+  tutti i rami e in tutte le pull request dal 2025 in poi, `fix-eddi` compreso.
+  Le nostre due patch si applicano senza conflitti anche lì;
+- **il bug di EDDI è già risolto in un ramo**: in `fix-eddi`, di Emilio
   Corigliano (ultima modifica il 24 novembre), la funzione che contiene il bug
-  è stata riscritta. Non abbiamo provato il nostro riproduttore su quel ramo:
-  per questo la seconda domanda è formulata così;
+  è stata riscritta. L'abbiamo provato: il riproduttore e la prima versione
+  delle applicazioni funzionano con tutte le 55 combinazioni. Quel ramo però non
+  è ancora in `master`: per questo la seconda domanda è formulata così;
+- **in `fix-eddi` c'è un effetto collaterale**: le funzioni di libreria vengono
+  chiamate due volte, una per copia, tranne `printf` e poche altre. Per `strcpy`
+  è giusto, ma `puts("ok")` stampa `ok` due volte. Se la conversazione arriva
+  lì, è un'osservazione utile;
 - altri stanno proponendo nuovi test e uno script di fault injection
   (`testing/fault_injection/inject.py`, in una pull request di settembre). Quello
   cambia un bit nel *codice* del programma prima di lanciarlo; il nostro cambia
