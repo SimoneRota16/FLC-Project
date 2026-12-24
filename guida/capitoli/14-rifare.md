@@ -62,12 +62,13 @@ in `out.ll` si vede tutto quello che è stato aggiunto. Il comando per rifare
 tabelle, figure e PDF del report è nell'appendice A del report.
 
 ::: {.attenzione}
-I sorteggi partono sempre dallo stesso seme, ma i numeri della campagna possono
+I sorteggi partono sempre dallo stesso seme, ma i numeri possono
 cambiare di poco, per due motivi:
 
 - ricompilando con EDDI, **l'eseguibile può venire un po' diverso** (EDDI visita le
   istruzioni in un ordine che dipende da dove il compilatore le ha messe in
-  memoria), e allora qualche guasto cade in un altro punto;
+  memoria), e allora qualche guasto
+  cade altrove;
 - **l'effetto di un guasto in `rbp` dipende da dove si trova lo stack**, che cambia con
   le variabili d'ambiente del computer. Lo stesso guasto può dare una SDC su una
   macchina e un crash su un'altra.
