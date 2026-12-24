@@ -117,7 +117,8 @@
 1. Con 5 esperimenti l'intervallo di confidenza sarebbe enorme: anche con zero SDC
    arriverebbe al 43%.
 2. Che con questi numeri non si può dire: gli intervalli (0-0,19% e 0,08-0,51%) si
-   sovrappongono.
+   sovrappongono. E che quei 4 guasti, guardati uno per uno, sfuggono a EDDI, non a
+   RASM (sezione [[registri]]).
 3. Perché la baseline passa per gli stessi passi di `aspis.sh`. Così si misura solo
    l'effetto delle protezioni, e non quello di un modo diverso di compilare.
 
@@ -137,7 +138,8 @@
 1. Fanno due cose diverse: così si può accettare la correzione e discutere dei test,
    o il contrario.
 2. Una *pull request* propone una modifica già pronta: serve per RASM. Una *issue*
-   segnala un problema: serve per EDDI.
+   segnala un problema: servirebbe per EDDI, ma nel ramo `fix-eddi` quel bug non c'è
+   già più. Per questo prima lo chiediamo ai supervisori.
 3. Ad accorgersi se una modifica futura rompe un programma realistico.
 
 **Capitolo [[rifare]]. Rifare gli esperimenti**

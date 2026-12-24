@@ -119,7 +119,8 @@ h1.parte { font-size: 22pt; color: var(--accent); border-bottom: 2px solid var(-
   h1#studiare { margin-top: 1.4em; }
   .segue { break-after: avoid; }
   h1.parte + h1, h1.parte + p + h1 { break-before: avoid; margin-top: 1.5em; }
-  h1, h2, h3 { break-after: avoid; }
+  h1, h2, h3, .approfondire::before { break-after: avoid; }
+  .approfondire > :first-child { break-before: avoid; }
   figure, pre, tr, .breve, .attenzione, .domande, .prova { break-inside: avoid; }
   pre.lungo { break-inside: auto; }
   table { break-inside: avoid; }

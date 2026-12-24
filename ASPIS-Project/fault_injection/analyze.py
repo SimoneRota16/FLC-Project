@@ -145,7 +145,8 @@ def fig_cost(cost, out):
             g = gmean(vals)
             ax.barh(y, g, height=0.5, color=BLUE)
             ax.scatter(vals, [y] * len(vals), s=12, color=INK2, zorder=3, linewidths=0)
-            ax.text(max(vals) + 0.02 * xmax, y, "%.1fx" % g, va="center", fontsize=8, color=INK2)
+            ax.text(max(vals) + 0.02 * xmax, y, "%.2fx" % g, va="center", fontsize=8, color=INK2,
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
         ax.axvline(1, color=AXIS, linewidth=0.8)
         ax.set_xlim(0, xmax)
         ax.set_title(title, loc="left", fontsize=10, pad=8)
@@ -170,7 +171,7 @@ def fig_outcomes(agg, out):
                     ax.barh(y, w, left=left, height=0.62, color=COLORS[o], hatch=HATCH.get(o),
                             edgecolor="white", linewidth=1)
                 left += w
-            ax.text(1.015, y, "%s%%" % pct(c["sdc"] / c["n"]), va="center", fontsize=8, color=INK2)
+            ax.text(1.015, y, "%s%%" % pct(c["sdc"] / c["n"], 2), va="center", fontsize=8, color=INK2)
         ax.set_xlim(0, 1)
         ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
         ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])

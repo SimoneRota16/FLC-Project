@@ -84,8 +84,9 @@ un valore sbagliato uscirebbe dal conto. Se sono diverse chiama
 
 **13. Che cosa sfugge a EDDI?**
 I salti che vanno dalla parte sbagliata: le due copie sono giuste e seguono
-insieme la strada sbagliata. E alcuni guasti che colpiscono tutte e due le copie
-insieme, per esempio in `rbp`, o un valore dopo che è stato controllato.
+insieme la strada sbagliata. I guasti che cambiano le due copie insieme: in `rbp`,
+da cui si raggiungono entrambe, o in una costante, che il processore carica una
+volta sola. E un valore colpito dopo che è stato controllato.
 
 **14. ★ Come funziona CFCSS, e perché non vede un salto invertito?**
 Ogni blocco ha una firma. Entrando in un blocco si aggiorna la firma con uno XOR
@@ -200,7 +201,9 @@ precedente, con 4000 guasti, ne avevamo viste 8.
 
 **33. Allora aggiungere RASM a EDDI peggiora i registri, da 0 a 4?**
 Con numeri così piccoli non si può dire: i due intervalli si sovrappongono (fino a
-0,19% e da 0,08 a 0,51%).
+0,19% e da 0,08 a 0,51%). E abbiamo guardato quei 4 casi uno per uno: il guasto aveva
+cambiato insieme le due copie di EDDI, RASM non c'entra. Provocando gli stessi guasti
+nei programmi con il solo EDDI, 3 dei 4 danno una SDC anche lì. Sezione [[registri]].
 
 **34. Perché l'83% dei guasti nei registri non fa niente?**
 Perché più della metà cade in registri che questi programmi non usano quasi mai

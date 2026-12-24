@@ -62,17 +62,20 @@ Nelle nostre applicazioni si arriva a **3,7 volte** le istruzioni di partenza.
    può accorgersene. È il limite principale.
 2. **Un guasto fra il controllo e l'uso.** Il valore viene confrontato, poi
    copiato in un registro per passarlo a una funzione. Se il guasto colpisce
-   quel registro proprio lì in mezzo, il controllo è già passato.
+   quel registro proprio lì in mezzo, il controllo è già passato (lo provate voi
+   nell'esperimento 7 del laboratorio, sezione [[lab-2]]).
 3. **Quello che le due copie hanno in comune.** `s` e `s_dup` sono due celle
    diverse, ma il programma le trova tutte e due a partire da `rbp`. Se si
-   rovina `rbp`, sbagliano entrambe.
+   rovina `rbp`, sbagliano entrambe. Lo stesso vale per una costante: `f(9)`
+   diventa `f_dup(9, 9)`, ma il processore carica il 9 in un registro una volta
+   sola e poi lo ricopia.
 4. **L'indirizzo di una scrittura.** È una scelta di ASPIS: prima di una store
    confronta il valore da scrivere, non l'indirizzo dove scriverlo.
 
 I punti 2 e 3 sono rari ma non impossibili. Nella nostra campagna EDDI insieme
-a una tecnica di firme ha lasciato passare 5 guasti nei registri su circa
-4000, e i registri colpiti sono proprio `rbp` (3 volte) e `r8` (2 volte), che
-porta il quinto argomento di una chiamata (sezione [[registri]]).
+a una tecnica di firme ha lasciato passare 5 guasti nei registri su circa 4000.
+Li abbiamo seguiti uno per uno e sono tutti del tipo 3: tre volte `rbp`, due volte
+una costante (sezione [[registri]]).
 
 ### Le varianti di EDDI in ASPIS {#varianti}
 

@@ -358,12 +358,19 @@ apart from that of EDDI alone, as the intervals overlap.
 
 These few cases show that EDDI is not perfect, even if it left no SDC in this
 campaign (in a previous one, with a different injector and 4000 faults per
-configuration, it left 8, or 0.20%). The five faults hit `rbp` (three) and
-`r8` (two). The two copies of a local variable are both addressed through
-`rbp`, so a fault in it affects them together. More in
-general, a value can be corrupted between its check and its use, for example
-in a register that carries an argument of a call (`r8` is the fifth), and
-before a store the address is not compared.
+configuration, it left 8, or 0.20%). We replayed the five faults in the
+debugger: each of them changed the two copies together, so the comparisons
+found them equal. Three hit `rbp`, through which both copies of every local
+variable are addressed: in two cases the program then read zero from both
+copies, in the third a function wrote its two results to wrong addresses and
+the caller found the old value in both copies. Two hit `r8` while it held a
+constant argument of a call (9 or 11, coefficients of the AES decryption): a
+constant has no duplicate, and the back-end loads it once and then copies it
+into the register of the other copy of the parameter. The signatures play no
+role: injected in the programs hardened with EDDI alone, the same faults give an
+SDC in four cases of five (a crash in the fifth). More in general, a value can
+also be corrupted between its check and its use, and before a store the address
+is not compared.
 
 ## 5.3 Inverted branches
 

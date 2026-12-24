@@ -79,7 +79,7 @@ in memoria), e allora cambiano anche i bersagli dei guasti.
 | `fault_injection/campaign.toml` | 57 | le configurazioni e il numero di esperimenti |
 | `fault_injection/sdc_sites.py` | 59 | dice *dove* sono avvenute le SDC: ha trovato il bug di RASM |
 | `fault_injection/check_jumps.py` | 60 | conta quanti salti appartengono ai controlli (il 76,3% di EDDI) |
-| `fault_injection/analyze.py` | 295 | tabelle e figure del report |
+| `fault_injection/analyze.py` | 296 | tabelle e figure del report |
 | `results/fault_injection/raw.csv.gz` | 24.000 | tutti gli esperimenti, uno per riga |
 | `results/fault_injection/before_fix/` | 4000 | gli stessi dati per EDDI+RASM senza la correzione |
 | `results/compatibility/*.log.gz` | | i risultati dei test di ASPIS, nelle tre situazioni della sezione [[compat]] |

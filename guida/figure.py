@@ -510,11 +510,12 @@ def esiti_salti():
         for k, colore, testo in parti:
             q = 100 * acc[c][k] / n
             larg = w * q / 100
+            valore = virgola(q, 2).rstrip("0").rstrip(",") if k == "sdc" else virgola(q, 1)
             f.el.append('<rect x="%.1f" y="%d" width="%.1f" height="21" rx="2" fill="%s"/>' % (x, y, max(larg - 2, 1), colore))
             if larg > 34:
-                f.testo(x + larg / 2 - 1, y + 14.5, virgola(q, 1), 10.5, colore=testo)
+                f.testo(x + larg / 2 - 1, y + 14.5, valore, 10.5, colore=testo)
             elif k == "sdc":
-                f.testo(x + larg + 4, y + 14.5, virgola(q, 1), 10.5, anchor="start")
+                f.testo(x + larg + 4, y + 14.5, valore, 10.5, anchor="start")
             x += larg
     f.testo(x0 + w / 2, 232, "esito di 2000 salti invertiti per configurazione, in percentuale", 10.5, colore=INK2)
     f.salva("esiti-salti")

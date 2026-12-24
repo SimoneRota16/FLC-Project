@@ -69,20 +69,28 @@ essere scritto, passato a una funzione o usato per decidere un salto.
 1. l'intervallo arriva allo 0,19%: con 2000 guasti non possiamo dire di più;
 2. in una campagna precedente, con 4000 guasti e un altro sistema di iniezione,
    EDDI ne aveva lasciate passare 8 (lo 0,20%);
-3. in EDDI+CFCSS e EDDI+RASM, dove EDDI c'è, sono rimaste 1 e 4 SDC. I guasti
-   hanno colpito `rbp` (3 volte), da cui dipendono *tutte e due* le copie delle
-   variabili, e `r8` (2 volte), che porta un argomento di una funzione dopo che
-   è già stato controllato.
+3. in EDDI+CFCSS e EDDI+RASM, dove EDDI c'è, sono rimaste 1 e 4 SDC. Le abbiamo
+   seguite una per una con gdb: in tutte e cinque il guasto ha cambiato **le due
+   copie insieme**, e un confronto fra due copie uguali non si accorge di niente.
 
 ::: {.approfondire}
-**Una SDC che sfugge a EDDI e a RASM, passo per passo.** L'abbiamo seguita con gdb
-in `pid_control`. Il guasto inverte il bit 20 di `rbp`: da quel momento `rbp` punta
-un megabyte più in basso, in una parte dello stack mai usata, piena di zeri. Il
-programma crede che tutte le sue variabili locali valgano zero. **EDDI** confronta
-le due copie: 0 e 0, uguali. **RASM** aveva la firma nella stessa zona, ma quel
-blocco finisce con un controllo di EDDI, e lì la firma si riscrive con una costante
-(sezione [[rasm]]): torna giusta da sola. Il contatore del ciclo è tornato a 0, la
-simulazione ricomincia da capo e il risultato è sbagliato.
+**Come fa un solo bit a cambiare due copie?** *Tre volte ha colpito `rbp`*, da cui si
+raggiungono tutte le variabili locali, originali e copie. In `pid_control` si è
+invertito il bit 20: `rbp` punta un megabyte più in basso, in una parte dello stack mai
+usata, piena di zeri. EDDI confronta le
+due copie di ogni variabile, trova 0 e 0 e va avanti. RASM aveva la firma nella
+stessa zona, ma quel blocco finisce con un controllo di EDDI, e lì la firma si
+riscrive con una costante (sezione [[rasm]]): torna giusta da sola. Il contatore del
+ciclo ora vale 0, quindi la simulazione ricomincia da capo e il risultato è sbagliato.
+
+*Due volte ha colpito `r8`*, in AES, mentre conteneva una **costante** da passare a
+una funzione: un 9 è diventato 13, un 11 è diventato 75. Una costante non ha una copia.
+Il back-end la carica in `r8` una volta sola e da lì la ricopia nel registro della
+seconda copia del parametro: il guasto è arrivato in mezzo, e le due copie sono
+sbagliate allo stesso modo.
+
+*È colpa delle firme?* No. Abbiamo provocato gli stessi cinque guasti nei programmi
+protetti solo con EDDI: quattro danno una SDC anche lì, il quinto un crash.
 :::
 
 **Le firme da sole aiutano poco** (0,75% e 0,80%). Una firma non vede un valore
